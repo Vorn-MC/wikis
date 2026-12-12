@@ -583,8 +583,26 @@ a {
     width: min(1180px, 100% - 32px);
   }
 
+  .docs-brand {
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .docs-brand > span:not(.docs-tag) {
+    white-space: nowrap;
+  }
+
   .docs-tag {
     display: none;
+  }
+
+  .docs-topnav {
+    gap: 12px;
+  }
+
+  .docs-topnav a {
+    font-size: 13px;
+    white-space: nowrap;
   }
 
   .prose table {
@@ -599,6 +617,12 @@ a {
   .prose td code,
   .prose th code {
     word-break: break-word;
+  }
+}
+
+@media (max-width: 420px) {
+  .docs-topnav a[href*=".github"] {
+    display: none;
   }
 }
 
