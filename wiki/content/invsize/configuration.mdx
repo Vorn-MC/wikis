@@ -1,0 +1,62 @@
+---
+title: Configuration
+description: "Reference for config/inventorysize.json: modes, rows, shrink policy and GUI options."
+order: 2
+---
+
+The configuration file is `config/inventorysize.json`. It is created on first launch with the defaults below.
+
+```json
+{
+  "mode": "combined",
+  "baseRows": 3,
+  "maxRows": 6,
+  "warnRows": 6,
+  "loudWarnRows": 9,
+  "shrinkPolicy": "transfer_then_drop",
+  "expansionItemRows": 1,
+  "allowScrollableGui": true,
+  "showLockedSlots": true,
+  "traderPrice": 24,
+  "traderStock": 2
+}
+```
+
+## Keys
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `mode` | `combined` | `fixed`, `dynamic`, `growth` or `combined` |
+| `baseRows` | `3` | Starting rows. `3` is the vanilla inventory |
+| `maxRows` | `6` | Maximum allocated rows. **The only key that requires a restart** |
+| `warnRows` | `6` | Above this value, the server logs a warning |
+| `loudWarnRows` | `9` | Above this value, the server logs a warning and messages the player |
+| `shrinkPolicy` | `transfer_then_drop` | `transfer_then_drop`, `drop_only` or `no_shrink` |
+| `expansionItemRows` | `1` | Rows granted by one expansion item |
+| `allowScrollableGui` | `true` | Allow scrolling when the inventory screen is taller than the window |
+| `showLockedSlots` | `true` | Draw locked rows as greyed-out slots |
+| `traderPrice` | `24` | Emeralds asked by the wandering trader for one expansion item. `0` disables the offer |
+| `traderStock` | `2` | Expansion items stocked by the wandering trader |
+
+There is no hard limit. `maxRows` may exceed `loudWarnRows`; the mod warns but does not block.
+
+## Shrink policies
+
+When a player loses rows, for example after a rule stops matching, `shrinkPolicy` decides what happens to items that no longer fit:
+
+- `transfer_then_drop` — move overflow items to another valid slot first, then drop what cannot be placed.
+- `drop_only` — drop overflow items directly.
+- `no_shrink` — never remove rows automatically.
+
+## Apply changes
+
+Run `/invsize reload` after editing the file. The command reloads the configuration and the datapack rules without restarting the server.
+
+<Callout type="note" title="maxRows is different">
+  Changing <code>maxRows</code> requires a full restart on the client and the server. Every other key can be reloaded.
+</Callout>
+
+## Next steps
+
+- [Understand the modes](/invsize/modes/)
+- [Write datapack rules](/invsize/datapack-rules/)

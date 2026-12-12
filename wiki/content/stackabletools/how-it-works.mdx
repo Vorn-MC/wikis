@@ -1,0 +1,51 @@
+---
+title: How it works
+description: "Stacking rules, durability isolation, merging and workstation behaviour."
+order: 4
+---
+
+## Stackable categories
+
+| Category | Default stack | Notes |
+| --- | :---: | --- |
+| Tools | 8 | Pickaxes, shovels, axes, hoes and brushes |
+| Potions | 16 | NBT-aware: different potions never mix |
+| Enchanted books | 4 | Identical enchantments stack together |
+| Weapons | 1 | Swords and tridents; configurable |
+| Armour | 1 | Helmets, chestplates, leggings and boots; configurable |
+| Elytra | 1 | Configurable |
+
+Defaults come from the sample configuration. Every value can be changed, and item or tag overrides take priority.
+
+## Durability isolation
+
+1. You have a stack of 8 iron pickaxes with no damage.
+2. You use one pickaxe, and it takes 1 damage.
+3. The stack separates:
+   - the pickaxe in use, with 1 damage;
+   - 7 pickaxes with no damage, returned to the inventory.
+4. Only the active pickaxe takes further damage.
+
+The rest of the stack stays pristine, and the behaviour works with Mending and Unbreaking.
+
+## Automatic merging
+
+When you pick up or insert items:
+
+1. The mod looks for an existing stack with room.
+2. Items merge only when their properties match, including enchantments and NBT.
+3. The configured maximum stack size is respected.
+4. Drag-and-drop in inventory screens uses the same rules.
+
+## Workstations
+
+Anvils, enchanting tables and grindstones consume one item from a stack at a time instead of the whole stack. Tool and armour slots still accept one item at a time.
+
+## Smart insertion
+
+Stacking is inventory-context-aware:
+
+- **Creative mode** — stacking is bypassed, so creative behaviour is preserved.
+- **Armour slots** — a maximum of one item.
+- **Inventory slots** — full stacking rules apply.
+- **Crafting grid** — standard Minecraft behaviour.

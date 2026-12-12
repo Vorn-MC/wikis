@@ -1,0 +1,38 @@
+---
+title: Contributing
+description: "Build StackableTools from source and open a pull request."
+order: 7
+---
+
+## Build from source
+
+The repository uses [mise](https://mise.jdx.dev) to pin Java, Rust and jq.
+
+```bash
+mise install
+mise run test          # shared core tests
+mise run test:neoforge # NeoForge game tests
+mise run test:game     # Fabric game tests
+mise run build:matrix  # Fabric + NeoForge jars in dist/
+```
+
+Run `mise tasks` to list every task. `mise.lock` records the exact tool artifacts.
+
+## Project layout
+
+| Path | Contents |
+| --- | --- |
+| `common/` | Shared stacking core |
+| `fabric/` | Fabric entry point and mixins |
+| `neoforge/` | NeoForge entry point and mixins |
+| `horizon/` | Native Rust port |
+| `docs/` | Architecture notes |
+
+## Pull requests
+
+1. Fork the repository and create a branch from the default branch.
+2. Keep the change focused and add tests when behaviour changes.
+3. Run the relevant mise tasks before pushing.
+4. Open a pull request describing the behaviour change and the tests you ran.
+
+Link: [Vorn-MC/StackableTools](https://github.com/Vorn-MC/StackableTools)

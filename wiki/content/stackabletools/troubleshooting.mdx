@@ -1,0 +1,49 @@
+---
+title: Troubleshooting
+description: "Fix mixin errors, stacking issues, lag and multiplayer crashes."
+order: 6
+---
+
+## Mixin config error at launch
+
+```text
+java.lang.RuntimeException: Error parsing or using Mixin config stackabletools.mixins.json
+```
+
+- Install a Fabric Loader version compatible with your Minecraft version.
+- Install Fabric API on Fabric.
+- Remove old jars and install the latest build for your exact version.
+
+## Items still do not stack
+
+1. Run `/stackabletools reload`.
+2. Run `/stackabletools info` while holding the item.
+3. Check `stackabletools.toml` for typos in category names.
+4. Confirm the mod is listed in the launcher's mod list.
+5. Restart the game instead of only reloading.
+
+## Lag with large stacks
+
+- Reduce the `max_*_stack_size` values.
+- Remove unused categories from `active_categories`.
+- Update the loader to its latest version.
+- Give Minecraft more memory if the pack is large.
+
+## Mending does not repair a stacked tool
+
+This is expected. Mending applies to the active item only. Use one tool at a time, or let the damaged item leave the stack before repairing it.
+
+## Crashes only on a server
+
+- Install StackableTools on the server as well as on clients.
+- Use the same mod version on both sides.
+- Check the server log for the first exception, not only the crash report.
+
+## Get help
+
+Open an issue on [Vorn-MC/StackableTools](https://github.com/Vorn-MC/StackableTools/issues) and include:
+
+- Minecraft version and loader version.
+- StackableTools version.
+- The contents of `config/stackabletools.toml`.
+- The full log or crash report.

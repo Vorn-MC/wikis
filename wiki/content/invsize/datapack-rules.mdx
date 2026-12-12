@@ -1,0 +1,61 @@
+---
+title: Datapack rules
+description: "Unlock inventory rows with advancements, XP, scoreboards, playtime, dimensions or items."
+order: 4
+---
+
+Dynamic and combined modes read rules from a datapack. Each rule is a JSON file at:
+
+```
+data/<namespace>/inventory_size_rules/<id>.json
+```
+
+```json
+{
+  "id": "dragon",
+  "rows": 2,
+  "when": { "type": "advancement", "advancement": "minecraft:end/kill_dragon" }
+}
+```
+
+A file may also contain an array of rules, or an object with a `rules` array:
+
+```json
+{ "rules": [ { "id": "nether", "rows": 1, "when": { "type": "dimension_visited", "dimension": "minecraft:the_nether" } } ] }
+```
+
+Rules are additive. A player keeps the rows from every rule that matches.
+
+## Conditions
+
+| `type` | Keys | Triggers when |
+| --- | --- | --- |
+| `advancement` | `advancement` | The advancement is completed |
+| `xp_level` | `level` | The player's XP level is at least `level` |
+| `scoreboard` | `objective`, `min` (default `1`) | The score is at least `min` |
+| `playtime` | `ticks` | Playtime is at least `ticks` (20 ticks = 1 second) |
+| `dimension_visited` | `dimension` | The player has visited the dimension |
+| `item_obtained` | `item` | The player has had the item in their inventory |
+| `custom` | `flag` | The flag was set by a command or the API |
+
+## Examples
+
+```json
+{ "id": "nether", "rows": 1, "when": { "type": "dimension_visited", "dimension": "minecraft:the_nether" } }
+```
+
+```json
+{ "id": "rich", "rows": 1, "when": { "type": "scoreboard", "objective": "money", "min": 5000 } }
+```
+
+```json
+{ "id": "quest_5", "rows": 1, "when": { "type": "custom", "flag": "quest_5" } }
+```
+
+## Apply changes
+
+Run `/invsize reload` after adding or editing rules. A restart is only required when `maxRows` changes.
+
+<Callout type="note" title="Example pack">
+  `examples/inventory-size-datapack/` in the repository contains advancement rules and a crafting recipe for the expansion item. Copy it to `saves/<world>/datapacks/` or to the server's `datapacks/` folder, then run `/reload`.
+</Callout>

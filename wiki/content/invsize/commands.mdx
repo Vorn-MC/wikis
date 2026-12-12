@@ -1,0 +1,58 @@
+---
+title: Commands and API
+description: "Invsize commands, the expansion item and the Fabric and Forge APIs."
+order: 5
+---
+
+## Commands
+
+All commands require permission level 2.
+
+| Command | Effect |
+| --- | --- |
+| `/invsize get [player]` | Print the current rows for a player |
+| `/invsize set <player> <rows>` | Set the row count |
+| `/invsize add <player> <rows>` | Add rows, capped at `maxRows` |
+| `/invsize flag <player> <flag> [true\|false]` | Set or clear a `custom` flag |
+| `/invsize info` | Print the configuration |
+| `/invsize reload` | Reload the configuration and datapack rules |
+
+`/invsize flag` sets a `custom` flag that datapack rules can read. Use it from a command block to drive progression from a map or a quest system.
+
+## Expansion item
+
+`invsize:inventory_expansion` is a consumable item. Right-clicking it consumes one item and grants `expansionItemRows` rows. The use is refused, without consuming the item, when the player is already at `maxRows`.
+
+The mod does not force a source. The modpack decides where the item appears: loot, trading, quest rewards or crafting. Two entry points are provided:
+
+- **Wandering trader** — every wandering trader receives an offer of `traderPrice` emeralds for one expansion item, with `traderStock` in stock. Set `traderPrice` to `0` to disable the offer.
+- **Example datapack** — `examples/inventory-size-datapack/` contains advancement rules and a crafting recipe at `data/invsize/recipes/inventory_expansion.json`.
+
+## API
+
+### Fabric
+
+```java
+import dev.invsize.fabric.api.InventorySizeApi;
+
+int rows = InventorySizeApi.rows(player);
+int granted = InventorySizeApi.addRows(player, 1); // saturating at maxRows
+InventorySizeApi.setRows(player, 5);
+InventorySizeApi.grantFlag(player, "quest_5");
+InventorySizeApi.revokeFlag(player, "quest_5");
+InventorySizeApi.onRowsChanged((player, oldRows, newRows) -> {
+    // called after any growth or shrink
+});
+```
+
+### Forge
+
+The Forge API is the same, under `dev.invsize.forge.api.InventorySizeApi`.
+
+## Warnings
+
+- `rows <= warnRows` — silent.
+- `warnRows < rows <= loudWarnRows` — warning in the server log.
+- `rows > loudWarnRows` — warning in the server log and a message to the player.
+
+Nothing is blocked. Above the window height, the inventory scrolls when `allowScrollableGui` is enabled.

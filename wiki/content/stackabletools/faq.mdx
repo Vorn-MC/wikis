@@ -1,0 +1,37 @@
+---
+title: FAQ
+description: "Common questions about StackableTools, stacking rules and compatibility."
+order: 5
+---
+
+### Does StackableTools work on multiplayer servers?
+
+Yes. Install the same version on the server and on the clients. Stacking logic runs on the server, and clients need the mod to display the larger stacks correctly.
+
+### Does it break vanilla balance?
+
+No. Tools still require the right materials and durability still matters. Stacking changes inventory space, not progression. Server owners can tune or disable every category.
+
+### Can I disable the mod without deleting the jar?
+
+Yes. Set `enable = false` with `/stackabletools enable false`, or edit the configuration, then reload.
+
+### Does it work with other mods?
+
+Usually yes. StackableTools uses mixins, so compatibility depends on whether another mod modifies the same classes. If two mods conflict, try changing the mod order and check the logs.
+
+### Can armour, elytra and weapons stack?
+
+Yes, but they are disabled by default. Add the category to `active_categories` and set the matching `max_*_stack_size` value.
+
+### What happens if I set a stack size to 0?
+
+Stacking is disabled for the matching item or tag. The minimum practical stack size is 1.
+
+### Items do not stack after I edited the configuration
+
+Check that `enable = true`, that the category is in `active_categories`, and that no item or tag override sets the size to `0` or `1`. Then run `/stackabletools reload`.
+
+### Where do I report a bug?
+
+Open an issue on [Vorn-MC/StackableTools](https://github.com/Vorn-MC/StackableTools/issues) with your Minecraft version, loader version, configuration and logs.

@@ -1,0 +1,41 @@
+---
+title: Installation
+description: "Install StackableTools on Fabric, NeoForge or Horizon."
+order: 1
+---
+
+## Requirements
+
+| Component | Version |
+| --- | --- |
+| Minecraft | 1.20 – 26.3, depending on the loader build |
+| Fabric | Fabric Loader + Fabric API |
+| NeoForge | A build matching your Minecraft version |
+| Java | 17 or newer for Fabric and NeoForge |
+
+## Download
+
+Download the jar that matches your loader and Minecraft version:
+
+- [Modrinth](https://modrinth.com/mod/stackabletools)
+- [CurseForge](https://www.curseforge.com/minecraft/mc-mods/stackabletools)
+- [GitHub releases](https://github.com/Vorn-MC/StackableTools/releases)
+
+## Install
+
+1. Install the loader for your Minecraft version.
+2. On Fabric, add Fabric API. On NeoForge, no extra dependency is required.
+3. Put the StackableTools jar in the `mods/` folder.
+4. Start the game.
+
+For a server, install the same jar on the server and use the same mod version on the clients.
+
+## Horizon
+
+Horizon builds are native `.hmod` packages. Build or download the Horizon package from the [`horizon/`](https://github.com/Vorn-MC/StackableTools/tree/dev/horizon) directory and install it with the Horizon runtime. Horizon support currently targets Minecraft 26.3.
+
+## Verify the install
+
+- Run `/stackabletools info` while holding an item to see the rule that applies to it.
+- Check that `config/stackabletools.toml` was created.
+- Run `/stackabletools list` to print configured overrides.

@@ -1,0 +1,37 @@
+---
+title: FAQ
+description: "Common questions about Invsize installation, rows, containers and datapacks."
+order: 6
+---
+
+### Does the client need the mod?
+
+Yes. Invsize is required on both sides. A vanilla client is refused at login, and a client with a different `maxRows` is refused with an explicit message.
+
+### Can I change `maxRows` without restarting?
+
+No. `maxRows` is the only key that requires a restart. Use `/invsize reload` for every other key and for datapack rules.
+
+### Do the extra rows work in chests and other containers?
+
+Yes. Extra rows are drawn below the vanilla slots in the inventory and in vanilla container screens such as chests, furnaces, crafting tables and traders. With heavily customised resource packs the seam can look imperfect.
+
+### Is progression per player?
+
+Yes. Rows and flags are stored per player in the player's NBT data.
+
+### What happens when a player loses rows?
+
+`shrinkPolicy` decides. `transfer_then_drop` moves overflow items to another valid slot before dropping them, `drop_only` drops them directly, and `no_shrink` never removes rows automatically.
+
+### My datapack rules do nothing
+
+Check that `mode` is `dynamic` or `combined`, that the rule files are under `data/<namespace>/inventory_size_rules/`, and run `/invsize reload`.
+
+### What is the maximum inventory size?
+
+There is no hard limit. The mod logs warnings above `warnRows` and `loudWarnRows`. Very tall inventories rely on scrolling when `allowScrollableGui` is enabled.
+
+### Where do I report a bug?
+
+Open an issue on [Vorn-MC/Invsize](https://github.com/Vorn-MC/Invsize/issues) with the Minecraft version, loader version, configuration file and logs.

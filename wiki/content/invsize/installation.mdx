@@ -1,0 +1,55 @@
+---
+title: Installation
+description: "Install Invsize on a Fabric or Forge Minecraft 1.20.1 client and server."
+order: 1
+---
+
+Invsize must be installed on **both the client and the server**. The server compares the configured size during login and refuses clients that do not match.
+
+## Requirements
+
+| Component | Version |
+| --- | --- |
+| Minecraft | 1.20.1 |
+| Fabric | Fabric Loader + Fabric API |
+| Forge | Forge 47.2.0 or newer |
+| Java | 17 |
+
+## Download
+
+Grab the jar for your loader from [Invsize releases](https://github.com/Vorn-MC/Invsize/releases):
+
+| File | Loader |
+| --- | --- |
+| `invsize-0.1.0-fabric.jar` | Fabric Loader + Fabric API, Minecraft 1.20.1 |
+| `invsize-0.1.0-forge.jar` | Forge 47.x, Minecraft 1.20.1 |
+
+## Install
+
+1. Install the loader and, on Fabric, Fabric API.
+2. Put the matching jar in the `mods/` folder of the client and the server.
+3. Start the server once, then start the client.
+4. Check that `config/inventorysize.json` was created.
+
+<Callout type="warning" title="Client and server must match">
+  Set the same <code>maxRows</code> on both sides. A client with a different value is rejected at login with an explicit message.
+</Callout>
+
+## Verify the install
+
+- Run `/invsize info` to print the current configuration.
+- Open the inventory: unlocked rows appear below the vanilla slots. Locked rows are greyed out when `showLockedSlots` is enabled.
+- Open a chest or a villager trade screen: the extra rows are shown there too.
+
+## Build from source
+
+JDK 17 is required. The build scripts are independent for each loader.
+
+```bash
+./build.sh test     # core unit tests
+./build.sh fabric   # Fabric jar
+./build.sh forge    # Forge jar
+./build.sh all
+```
+
+The jars are written to `fabric/build/libs/` and `forge/build/libs/`.
