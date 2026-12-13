@@ -9,9 +9,11 @@ order: 1
 | Component | Version |
 | --- | --- |
 | Minecraft | 1.20 – 26.3, depending on the loader build |
-| Fabric | Fabric Loader + Fabric API |
+| Fabric | Fabric Loader + Fabric API + Fabric Language Kotlin |
 | NeoForge | A build matching your Minecraft version |
 | Java | 17 or newer for Fabric and NeoForge |
+
+Fabric Language Kotlin is required on Fabric; the build declares it in the mod metadata, so a missing Kotlin runtime stops the mod from loading. The NeoForge build bundles the Kotlin standard library and needs no extra mod.
 
 ## Download
 
@@ -24,7 +26,7 @@ Download the jar that matches your loader and Minecraft version:
 ## Install
 
 1. Install the loader for your Minecraft version.
-2. On Fabric, add Fabric API. On NeoForge, no extra dependency is required.
+2. On Fabric, add Fabric API and Fabric Language Kotlin. On NeoForge, no extra dependency is required.
 3. Put the StackableTools jar in the `mods/` folder.
 4. Start the game.
 

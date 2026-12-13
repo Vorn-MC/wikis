@@ -1,0 +1,39 @@
+---
+title: Contributing
+description: "Build Invsize from source and open a pull request."
+order: 9
+---
+
+## Build from source
+
+JDK 17 is required. The repository uses a single Gradle wrapper at the root, and `build.sh` runs the loader builds through `gradlew -p`.
+
+```bash
+./build.sh test     # core unit tests
+./build.sh fabric   # Fabric jar
+./build.sh forge    # Forge jar
+./build.sh all
+```
+
+The jars are written to `fabric/build/libs/` and `forge/build/libs/`.
+
+## Project layout
+
+| Path | Contents |
+| --- | --- |
+| `common/` | Kotlin core: configuration, rules, resolution, persistence and shrink planning |
+| `shared/` | Java facade, inventory and menu mixins, client rendering and resources |
+| `fabric/` | Fabric bootstrap, networking, commands, expansion item and API |
+| `forge/` | Forge bootstrap, networking, commands, expansion item and API |
+| `examples/` | Example datapack with advancement rules and a crafting recipe |
+
+Loader code calls the Kotlin core through `dev.invsize.shared.InvSizeCore`. Mixins stay in Java.
+
+## Pull requests
+
+1. Fork the repository and create a branch from the default branch.
+2. Keep the change focused and add a test when behaviour changes.
+3. Run `./build.sh test` before pushing.
+4. Open a pull request describing the behaviour change and the tests you ran.
+
+Link: [Vorn-MC/Invsize](https://github.com/Vorn-MC/Invsize)

@@ -11,8 +11,8 @@ All commands require permission level 2.
 | Command | Effect |
 | --- | --- |
 | `/invsize get [player]` | Print the current rows for a player |
-| `/invsize set <player> <rows>` | Set the row count |
-| `/invsize add <player> <rows>` | Add rows, capped at `maxRows` |
+| `/invsize set <player> <rows>` | Set the row count, capped at `maxRows` |
+| `/invsize add <player> <rows>` | Add or remove rows (negative values remove), capped at `maxRows` |
 | `/invsize flag <player> <flag> [true\|false]` | Set or clear a `custom` flag |
 | `/invsize info` | Print the configuration |
 | `/invsize reload` | Reload the configuration and datapack rules |
@@ -41,7 +41,8 @@ InventorySizeApi.setRows(player, 5);
 InventorySizeApi.grantFlag(player, "quest_5");
 InventorySizeApi.revokeFlag(player, "quest_5");
 InventorySizeApi.onRowsChanged((player, oldRows, newRows) -> {
-    // called after any growth or shrink
+    // called before a change is applied; return false to veto it
+    return true;
 });
 ```
 

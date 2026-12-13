@@ -1,0 +1,36 @@
+---
+title: Supported versions
+description: "Minecraft and loader versions supported by Invsize."
+order: 7
+---
+
+| Minecraft | Fabric | Forge |
+| --- | :---: | :---: |
+| 1.20.1 | Yes | Yes |
+
+**Yes** = supported. Invsize targets Minecraft 1.20.1 only.
+
+## Requirements
+
+| Component | Fabric | Forge |
+| --- | --- | --- |
+| Loader | Fabric Loader 0.15.0 or newer | Forge 47.x |
+| Dependencies | Fabric API, Fabric Language Kotlin 1.11.0 or newer | KotlinForForge 4.11.0 to 4.x |
+| Java | 17 | 17 |
+
+The Kotlin dependencies are mandatory: the shared core is written in Kotlin. Fabric Language Kotlin and KotlinForForge are declared in the mod metadata, so a missing dependency stops the mod from loading.
+
+## Artifacts
+
+| File | Loader |
+| --- | --- |
+| `invsize-0.1.0-fabric.jar` | Fabric Loader + Fabric API + Fabric Language Kotlin |
+| `invsize-0.1.0-forge.jar` | Forge 47.x + KotlinForForge |
+
+Download the pair that matches your client and server from [releases](https://github.com/Vorn-MC/Invsize/releases).
+
+## Testing
+
+- The `common` module has 35 JUnit tests for configuration, rule evaluation, row resolution and shrink planning.
+- The Fabric and Forge builds are started on dedicated 1.20.1 servers.
+- Fabric client rendering is checked in a real client session.

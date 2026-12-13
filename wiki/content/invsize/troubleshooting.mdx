@@ -1,0 +1,59 @@
+---
+title: Troubleshooting
+description: "Fix missing dependencies, rejected clients, invisible rows and datapack problems."
+order: 8
+---
+
+## The mod does not load
+
+- On Fabric, install **Fabric API** and **Fabric Language Kotlin**.
+- On Forge, install **KotlinForForge 4.11 or newer**.
+- Check that the jar matches Minecraft 1.20.1 and your loader.
+- Remove older Invsize jars from `mods/`.
+
+The shared core is Kotlin, so a missing Kotlin runtime is the most common startup failure.
+
+## The server rejects my client at login
+
+The client and the server must run the same mod and the same `maxRows`. Set the same value on both sides, then restart both. The server prints an explicit message with the expected size.
+
+## Extra rows are not visible
+
+- When `allowScrollableGui` is `false`, rows below the window height exist but cannot be seen. Enable it or use a taller GUI scale.
+- Locked rows are greyed out when `showLockedSlots` is `true`. They are intentional.
+- Heavily customised resource packs can make the seam below the vanilla slots look wrong. Test with the vanilla resource pack.
+
+## Rows do not unlock
+
+1. Check `mode`. Datapack rules only apply in `dynamic` and `combined`.
+2. Check that the rule files are under `data/<namespace>/inventory_size_rules/`.
+3. Run `/invsize reload`.
+4. Run `/invsize info` and compare `baseRows`, `maxRows` and the rule count.
+5. If the player is already at `maxRows`, new rules cannot add rows.
+
+## The expansion item does nothing
+
+- The item is refused, without being consumed, when the player is already at `maxRows`.
+- The item only grants rows in `growth` and `combined` modes.
+- Check `expansionItemRows`; a value of `0` grants nothing.
+
+## A configuration change was ignored
+
+Only `maxRows` requires a restart. Every other key is reloaded by `/invsize reload`. If you changed `maxRows`, restart the client and the server.
+
+## Rows disappeared after a rule stopped matching
+
+That is `shrinkPolicy` at work:
+
+- `transfer_then_drop` moves overflow items before dropping them.
+- `drop_only` drops overflow items directly.
+- `no_shrink` keeps rows even when a rule stops matching.
+
+## Get help
+
+Open an issue on [Vorn-MC/Invsize](https://github.com/Vorn-MC/Invsize/issues) and include:
+
+- Minecraft, Fabric or Forge version, and Invsize version.
+- `config/inventorysize.json`.
+- The datapack rules that should have applied.
+- The full log or crash report.
