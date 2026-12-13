@@ -1,0 +1,43 @@
+---
+title: Ground Rules
+description: "Smarter structure placement for Minecraft 26.x: minimum spacing, flat ground and no carving into mountains."
+order: 0
+---
+
+**Ground Rules** adds rules on top of Minecraft world generation. It keeps structure sets apart, moves surface structures to flatter ground, and stops them from carving into mountains — without replacing the vanilla worldgen system.
+
+The mod was previously known as **BetterStructsPlacement**.
+
+<Callout type="tip" title="Server-side by default">
+  Ground Rules runs on the logical server. A dedicated server only needs the mod on the server; clients do not need it. For single-player, install it in the client so the integrated server loads it.
+</Callout>
+
+## What it changes
+
+- **Minimum spacing** — structure sets keep a configurable gap, including sets that vanilla would place next to each other.
+- **Flat ground** — surface structures are validated against a height grid. Relief and slope must stay under the configured thresholds.
+- **Relocation** — when a candidate site is too steep, Ground Rules searches the same placement cell for a flatter chunk instead.
+- **Terrain adaptation** — optionally force `TerrainAdjustment.NONE` so a structure no longer digs into a slope.
+- **Per-structure control** — tags, exact IDs, glob patterns, per-dimension overrides and presets.
+
+## At a glance
+
+| Property | Value |
+| --- | --- |
+| Minecraft | 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4 |
+| Loaders | Fabric, Forge |
+| Java | 25 |
+| Config file | `config/groundrules/config.json` |
+| Commands | `/groundrules`, alias `/gr` |
+| Side | Server-side (integrated server in single-player) |
+| Licence | MIT |
+
+## How it fits with datapacks
+
+A datapack can change spacing, separation and terrain adaptation, but it cannot measure the terrain around a candidate, reject a slope, or explain a placement decision. Ground Rules does those things and composes with datapacks: it never overrides a structure that a datapack already refused.
+
+## Next steps
+
+- [Install Ground Rules](/groundrules/installation/)
+- [Configure the rules](/groundrules/configuration/)
+- [Understand placement rules](/groundrules/placement-rules/)

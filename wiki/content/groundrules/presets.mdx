@@ -1,0 +1,35 @@
+---
+title: Presets
+description: "Light, balanced and strict presets for distance and flatness thresholds."
+order: 6
+---
+
+A preset writes three values to `defaults`: `distance.minGapChunks`, `flatness.maxRelief` and `flatness.maxSlope`. Everything else in the configuration stays as it is.
+
+| Preset | `minGapChunks` | `maxRelief` | `maxSlope` |
+| --- | :---: | :---: | :---: |
+| `light` | 3 | 5 | 1.0 |
+| `balanced` | 4 | 3 | 0.75 |
+| `strict` | 6 | 2 | 0.5 |
+
+```text
+/groundrules preset light
+/groundrules preset balanced
+/groundrules preset strict
+```
+
+`preset` writes the file and reloads the configuration in one step. The preset name is recorded in the `preset` key.
+
+## Choosing a preset
+
+- **Light** — keeps most vanilla placements, only removes the worst slopes. Good for a first install on an existing modpack.
+- **Balanced** — the default. A 4-chunk gap and a 3-block relief limit remove cliff-side villages without thinning the world.
+- **Strict** — a 6-chunk gap and a 2-block relief limit. Expect fewer structures and more rejected candidates. Useful for showcase worlds or cinematic packs.
+
+<Callout type="warning" title="Strict can remove structures">
+  When no flat candidate exists in the placement cell, the structure is not generated. On mountainous seeds, <code>strict</code> can noticeably reduce the number of surface structures.
+</Callout>
+
+Presets only touch `defaults`. Tags, exact-ID entries and dimension overrides still apply on top, so a structure with an explicit rule keeps it.
+
+After applying a preset, use `/groundrules status` and `/groundrules why <x> <z>` to check the effect. Edit the file directly for finer control; see [Configuration](/groundrules/configuration/).

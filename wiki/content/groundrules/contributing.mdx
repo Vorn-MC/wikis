@@ -1,0 +1,46 @@
+---
+title: Contributing
+description: "Build Ground Rules from source and open a pull request."
+order: 10
+---
+
+## Build from source
+
+Ground Rules uses [Stonecutter](https://stonecutter.kikugie.dev/) to build one source tree for every supported Minecraft version. JDK 25 is required.
+
+```bash
+./gradlew :26.4:test :forge-26.4:test
+./gradlew :26.4:buildAndCollect :forge-26.4:buildAndCollect
+```
+
+Replace `26.4` with `26.1`, `26.1.1`, `26.1.2`, `26.2` or `26.3` to build another version.
+
+Run a development server:
+
+```bash
+./gradlew :26.4:runServer
+./gradlew :forge-26.4:runServer
+```
+
+## Project layout
+
+| Path | Contents |
+| --- | --- |
+| `src/main/` | Shared rules, configuration, classification, placement and commands |
+| `src/fabric/` | Fabric entry point, metadata and mixin configuration |
+| `src/forge/` | Forge entry point and metadata |
+| `src/compat/` | Version-specific compatibility code and mixins |
+| `src/test/` | Unit tests for configuration, selectors, metrics and relocation |
+| `forge-<version>/` | Forge modules, one per Minecraft version |
+| `PLAN.md` | Design notes and version matrix |
+
+Version-specific code lives under `src/compat/`. Stonecutter selects the right source directory for each version; do not add loader imports to the shared code.
+
+## Pull requests
+
+1. Fork the repository and create a branch from the default branch.
+2. Keep the change focused and add a unit test when behaviour changes.
+3. Run the test task for at least one Fabric and one Forge version.
+4. Open a pull request describing the behaviour change and the tests you ran.
+
+Link: [Vorn-MC/GroundRules](https://github.com/Vorn-MC/GroundRules)

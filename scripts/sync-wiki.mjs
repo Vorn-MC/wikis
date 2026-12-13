@@ -17,6 +17,9 @@ const WIKI_NAMES = {
   configuration: 'Configuration',
   modes: 'Modes',
   'datapack-rules': 'Datapack-rules',
+  'placement-rules': 'Placement-rules',
+  classification: 'Classification',
+  presets: 'Presets',
   commands: 'Commands-and-API',
   faq: 'FAQ',
   'supported-versions': 'Supported-versions',
@@ -28,7 +31,14 @@ const WIKI_NAMES = {
 
 const LEGACY_PAGES = ['How-it-works-?.md']
 
-const wikiName = (slug) => WIKI_NAMES[slug] || slug.replace(/(^|-)([a-z])/g, (_, dash, letter) => (dash ? '-' : '') + letter.toUpperCase())
+const WIKI_NAMES_BY_MOD = {
+  groundrules: { commands: 'Commands' },
+}
+
+const wikiName = (slug, mod) =>
+  (mod && WIKI_NAMES_BY_MOD[mod.slug]?.[slug]) ||
+  WIKI_NAMES[slug] ||
+  slug.replace(/(^|-)([a-z])/g, (_, dash, letter) => (dash ? '-' : '') + letter.toUpperCase())
 
 const attr = (attrs, name) => {
   const match = new RegExp(`${name}="([^"]*)"`).exec(attrs)
@@ -52,9 +62,9 @@ function wikiMarkdown(page, pages, mod) {
     if (clean === '/') return `${SITE}/`
     const found = byUrl.get(clean)
     if (!found) return url
-    if (found.mod === mod.slug) return wikiName(found.slug)
+    if (found.mod === mod.slug) return wikiName(found.slug, mod)
     const other = MODS.find((m) => m.slug === found.mod)
-    return `https://github.com/Vorn-MC/${other.repo}/wiki/${wikiName(found.slug)}`
+    return `https://github.com/Vorn-MC/${other.repo}/wiki/${wikiName(found.slug, other)}`
   }
 
   let body = convertCallouts(page.body)
@@ -69,7 +79,7 @@ function sidebar(mod, pages) {
   const links = pages
     .filter((p) => p.mod === mod.slug)
     .sort((a, b) => a.order - b.order)
-    .map((p) => `- [${p.title}](${wikiName(p.slug)})`)
+    .map((p) => `- [${p.title}](${wikiName(p.slug, mod)})`)
     .join('\n')
   return `## ${mod.name}\n\n${links}\n\n[All Vorn-MC docs](${SITE}/)\n`
 }
@@ -87,7 +97,7 @@ function footer(mod, gist) {
 
 function gistMarkdown(files, mod, pages) {
   const names = new Map(
-    pages.filter((p) => p.mod === mod.slug).map((p) => [wikiName(p.slug), p.slug]),
+    pages.filter((p) => p.mod === mod.slug).map((p) => [wikiName(p.slug, mod), p.slug]),
   )
   const out = {}
   for (const [name, content] of Object.entries(files)) {
@@ -248,7 +258,7 @@ async function main() {
       const files = Object.fromEntries(
         modPages
           .sort((a, b) => a.order - b.order)
-          .map((p) => [`${wikiName(p.slug)}.md`, wikiMarkdown(p, pages, mod)]),
+          .map((p) => [`${wikiName(p.slug, mod)}.md`, wikiMarkdown(p, pages, mod)]),
       )
       files['_Sidebar.md'] = sidebar(mod, pages)
 

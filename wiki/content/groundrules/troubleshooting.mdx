@@ -1,0 +1,75 @@
+---
+title: Troubleshooting
+description: "Fix missing commands, ignored rules, mixin errors and placement problems."
+order: 9
+---
+
+## `/groundrules` is not a known command
+
+- Confirm the jar matches the server's Minecraft version and loader.
+- On Fabric, install Fabric API.
+- Ground Rules is server-side: run the command on the server, or install the mod in the client for single-player.
+- Check the log for a mixin or dependency error at startup.
+
+## The configuration file was not created
+
+- The file is written on first launch at `config/groundrules/config.json`.
+- If the server cannot write to `config/`, fix the permissions.
+- Run `/groundrules reload` after creating the file by hand.
+
+## Rules seem to do nothing
+
+1. Run `/groundrules status` and check `enabled=true`.
+2. Run `/groundrules tags` and confirm the structure is classified.
+3. Check `dimensions`: the Nether and the End are disabled by default.
+4. Check `mode`-style overrides: an exact-ID entry or a later tag may disable the rule.
+5. Run `/groundrules reload`.
+6. Remember that already generated chunks keep their structures.
+
+## Structures still spawn on slopes
+
+- Raise `maxRelief` and `maxSlope` if the pack is too strict, or lower them if slopes remain.
+- Confirm `relocation.enabled` is `true`.
+- Check `maxRadiusChunks`: a radius of `0` leaves only the original candidate.
+- If `spacing - separation <= 1`, relocation cannot move the structure; the log contains a warning.
+- Run `/groundrules why <x> <z>` to see the relief and slope of the final candidate.
+
+## Too many structures disappeared
+
+- Switch from `strict` to `balanced`, or raise `maxRelief` and `maxSlope`.
+- Check that `minGapChunks` is not larger than the set's `spacing`.
+- Use `/groundrules list <filter>` to find structures with `enabled=false`.
+
+## A modded structure is never placed
+
+- The structure may be generic and fail the distance filter.
+- Add it to a Ground Rules tag with a datapack, then run `/groundrules reload`.
+- Confirm the structure's biome and generation step are compatible with the tag you chose.
+
+## Mixin error at launch
+
+```text
+Mixin apply failed: groundrules.mixins.json
+```
+
+- Use the jar for the exact Minecraft version.
+- Do not mix Fabric and Forge artifacts.
+- Remove old Ground Rules jars from `mods/`.
+- On Forge, use the Forge version listed in [Supported versions](/groundrules/supported-versions/).
+
+## Generation is slower
+
+- Increase `flatness.sampleStep`.
+- Decrease `flatness.footprintRadius`.
+- Decrease `relocation.maxCandidates` and `maxRadiusChunks`.
+- Disable flatness for structure families that do not need it.
+
+## Get help
+
+Open an issue on [Vorn-MC/GroundRules](https://github.com/Vorn-MC/GroundRules/issues) and include:
+
+- Minecraft, Fabric or Forge version, and Ground Rules version.
+- The world seed and the coordinates you tested.
+- `config/groundrules/config.json`.
+- The output of `/groundrules status` and `/groundrules why <x> <z>`.
+- The full log or crash report.

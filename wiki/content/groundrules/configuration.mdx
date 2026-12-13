@@ -1,0 +1,172 @@
+---
+title: Configuration
+description: "Reference for config/groundrules/config.json: defaults, dimensions, structure selectors and tag order."
+order: 2
+---
+
+The configuration file is `config/groundrules/config.json`. It is created on first launch with the defaults below.
+
+```json
+{
+  "enabled": true,
+  "preset": "balanced",
+  "debug": false,
+  "lateValidation": true,
+  "tagOrder": [
+    "#groundrules:surface",
+    "#groundrules:aquatic",
+    "#groundrules:nether",
+    "#groundrules:end",
+    "#groundrules:underground",
+    "#groundrules:exempt"
+  ],
+  "defaults": {
+    "enabled": true,
+    "priority": 100,
+    "distance": { "minGapChunks": 4, "minGapBlocks": 64, "checkVertical": false },
+    "flatness": {
+      "enabled": true,
+      "heightmap": "WORLD_SURFACE_WG",
+      "sampleStep": 4,
+      "footprintRadius": 16,
+      "maxRelief": 3,
+      "maxSlope": 0.75,
+      "allowWater": false,
+      "allowLava": false
+    },
+    "relocation": {
+      "enabled": true,
+      "maxRadiusChunks": 4,
+      "maxCandidates": 8,
+      "coarseStep": 16,
+      "refineStep": 4,
+      "requireBiome": true
+    },
+    "adaptation": "REJECT_STEEP"
+  },
+  "dimensions": {
+    "minecraft:the_nether": { "distance": { "minGapChunks": 0 }, "flatness": { "enabled": false }, "relocation": { "enabled": false }, "adaptation": "VANILLA" },
+    "minecraft:the_end": { "distance": { "minGapChunks": 0 }, "flatness": { "enabled": false }, "relocation": { "enabled": false }, "adaptation": "VANILLA" }
+  },
+  "structures": {
+    "#groundrules:surface": { "flatness": { "enabled": true, "heightmap": "WORLD_SURFACE_WG", "allowWater": false }, "relocation": { "enabled": true } },
+    "#groundrules:aquatic": { "flatness": { "enabled": true, "heightmap": "OCEAN_FLOOR_WG", "allowWater": true }, "relocation": { "enabled": true } },
+    "#groundrules:underground": { "distance": { "minGapChunks": 0 }, "flatness": { "enabled": false }, "relocation": { "enabled": false } },
+    "#groundrules:nether": { "distance": { "minGapChunks": 0 }, "flatness": { "enabled": false }, "relocation": { "enabled": false }, "adaptation": "VANILLA" },
+    "#groundrules:end": { "distance": { "minGapChunks": 0 }, "flatness": { "enabled": false }, "relocation": { "enabled": false }, "adaptation": "VANILLA" },
+    "#groundrules:exempt": { "enabled": false },
+    "minecraft:stronghold": { "priority": 0 },
+    "minecraft:mineshaft*": { "priority": 0 },
+    "minecraft:buried_treasure": { "priority": 0 },
+    "minecraft:village_*": { "priority": 10 },
+    "minecraft:ancient_city": { "priority": 15 },
+    "minecraft:trial_chambers": { "priority": 15 },
+    "minecraft:monument": { "priority": 20 },
+    "minecraft:pillager_outpost": { "priority": 30 },
+    "minecraft:ruined_portal*": { "priority": 40 },
+    "minecraft:trail_ruins": { "priority": 40 },
+    "minecraft:abandoned_camp_*": { "priority": 50 }
+  }
+}
+```
+
+## Top-level keys
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `enabled` | `true` | Master switch. `false` disables every rule. |
+| `preset` | `balanced` | Name recorded by the last preset command: `light`, `balanced` or `strict` |
+| `debug` | `false` | Verbose logging for placement decisions |
+| `lateValidation` | `true` | Reserved for the late block-level check; currently accepted but not enforced |
+| `tagOrder` | see above | Order in which tag rules are applied |
+| `defaults` | see above | Base rule for every structure |
+| `dimensions` | Nether and End | Per-dimension overrides |
+| `structures` | see above | Tags, exact IDs and glob patterns |
+
+## Rule keys
+
+A rule is made of `enabled`, `priority`, `distance`, `flatness`, `relocation` and `adaptation`. Any key may appear in `defaults`, a dimension override or a structure selector; missing keys inherit the previous value.
+
+### Distance
+
+| Key | Default | Range | Effect |
+| --- | --- | --- | --- |
+| `minGapChunks` | `4` | 0–64 | Minimum gap, in chunks, between this set and higher-priority sets |
+| `minGapBlocks` | `64` | 0–512 | Reserved for block-level distance checks; not enforced yet |
+| `checkVertical` | `false` | — | Reserved for 3D distance checks; not enforced yet |
+
+A value of `0` disables the distance filter for that rule.
+
+### Flatness
+
+| Key | Default | Range | Effect |
+| --- | --- | --- | --- |
+| `enabled` | `true` | — | Enable the height-grid check |
+| `heightmap` | `WORLD_SURFACE_WG` | `WORLD_SURFACE_WG`, `OCEAN_FLOOR_WG` | Heightmap used for sampling |
+| `sampleStep` | `4` | 1–32 | Distance between height samples |
+| `footprintRadius` | `16` | 1–128 | Radius of the sampled area around the chunk centre |
+| `maxRelief` | `3` | 0–256 | Maximum `max - min` height difference |
+| `maxSlope` | `0.75` | 0–10 | Maximum height difference between adjacent samples, per block |
+| `allowWater` | `false` | — | Accept a site whose surface is water |
+| `allowLava` | `false` | — | Accept a site whose surface is lava |
+
+### Relocation
+
+| Key | Default | Range | Effect |
+| --- | --- | --- | --- |
+| `enabled` | `true` | — | Search another chunk in the same placement cell |
+| `maxRadiusChunks` | `4` | 0–16 | Search radius around the original candidate |
+| `maxCandidates` | `8` | 1–256 | Maximum candidates tested per placement |
+| `coarseStep` | `16` | 1–64 | Coarse sampling step during the search |
+| `refineStep` | `4` | 1–32 | Finer sampling step for the selected candidate |
+| `requireBiome` | `true` | — | Only accept a candidate whose biome is valid for a structure in the set |
+
+### Adaptation
+
+| Value | Effect |
+| --- | --- |
+| `VANILLA` | Keep the structure's own terrain adaptation |
+| `REJECT_STEEP` | Default. Refuse a candidate when the flatness check fails |
+| `FORCE_NONE` | Force `TerrainAdaptation.NONE`; the structure stops carving and filling terrain |
+
+<Callout type="warning" title="FORCE_NONE can float structures">
+  A structure with <code>TerrainAdjustment.NONE</code> no longer levels the ground under it. It can float above a slope or be buried in it. Use it only for structures whose shape you control.
+</Callout>
+
+## Dimensions
+
+`dimensions` maps a dimension ID to a rule patch. The defaults switch distance, flatness and relocation off in the Nether and the End.
+
+```json
+"dimensions": {
+  "minecraft:the_nether": { "distance": { "minGapChunks": 0 }, "flatness": { "enabled": false } }
+}
+```
+
+## Structure selectors
+
+Keys in `structures` accept three forms:
+
+| Form | Example | Matches |
+| --- | --- | --- |
+| Tag | `#groundrules:surface` | Every structure in that tag |
+| Exact ID | `minecraft:village_plains` | One structure |
+| Glob | `minecraft:village_*`, `minecraft:mineshaft?` | IDs by pattern |
+
+Rules are applied in this order:
+
+1. `defaults`
+2. the dimension override, when the dimension matches
+3. tags, in `tagOrder`
+4. the first matching glob pattern, from most to least specific
+5. exact-ID entries
+
+Only the first matching glob applies. Exact-ID entries all apply and are merged.
+
+## Priority
+
+`priority` decides which structure set yields when two sets are too close. **The lower value wins.** Ties are broken by structure set ID, in ascending order. The default is `100`; the bundled configuration gives strongholds and mineshafts `0`, villages `10`, monuments `20` and so on.
+
+## Apply changes
+
+Run `/groundrules reload` after editing the file. Reloading rebuilds the structure index and clears the placement caches; no restart is needed.

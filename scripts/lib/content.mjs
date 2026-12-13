@@ -8,6 +8,7 @@ export const CONTENT_DIR = fileURLToPath(new URL('../../wiki/content/', import.m
 export const MODS = [
   { slug: 'invsize', name: 'Invsize', repo: 'Invsize', blurb: 'Configurable inventory size for Minecraft 1.20.1.' },
   { slug: 'stackabletools', name: 'StackableTools', repo: 'StackableTools', blurb: 'Stackable tools, potions and enchanted books.' },
+  { slug: 'groundrules', name: 'Ground Rules', repo: 'GroundRules', blurb: 'Smarter structure placement for Minecraft 26.x.' },
 ]
 
 export function pageUrl(mod, slug) {

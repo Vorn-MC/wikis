@@ -1,0 +1,48 @@
+---
+title: Supported versions
+description: "Minecraft versions and loader versions supported by Ground Rules."
+order: 7
+---
+
+| Minecraft | Fabric | Forge | NeoForge |
+| --- | :---: | :---: | :---: |
+| 26.1 | Yes | Yes | — |
+| 26.1.1 | Yes | Yes | — |
+| 26.1.2 | Yes | Yes | — |
+| 26.2 | Yes | Yes | — |
+| 26.3 | Yes | Yes | — |
+| 26.4 | Yes | Yes | — |
+
+**Yes** = supported · **—** = not available
+
+NeoForge is out of scope for Ground Rules. Versions before 26.1 are not supported.
+
+## Build matrix
+
+| Minecraft | Fabric Loader | Fabric API | Forge | Java |
+| --- | :---: | --- | :---: | :---: |
+| 26.1 | 0.20.1 | 0.145.1+26.1 | 62.0.9 | 25 |
+| 26.1.1 | 0.20.1 | 0.145.4+26.1.1 | 63.0.2 | 25 |
+| 26.1.2 | 0.20.1 | 0.155.4+26.1.2 | 64.1.6 | 25 |
+| 26.2 | 0.20.1 | 0.161.1+26.2 | 65.1.8 | 25 |
+| 26.3 | 0.20.1 | 0.169.0+26.3 | 66.1.11 | 25 |
+| 26.4 | 0.20.1 | 0.169.3+26.4 | 67.0.4 | 25 |
+
+Every build targets Java 25. Use the Fabric or Forge artifact that matches your exact Minecraft version; the mod metadata declares the compatible range.
+
+## Testing
+
+- 18 unit tests cover configuration parsing, rule resolution, selectors, presets, height metrics, priority and relocation planning.
+- Each Fabric and Forge module compiles and runs the test suite.
+- Placement behaviour is checked in development servers for the supported versions.
+
+## Artifacts
+
+Each Minecraft version produces two jars:
+
+```text
+groundrules-0.1.0+<version>.jar        Fabric
+groundrules-0.1.0+<version>-forge.jar  Forge
+```
+
+Download the pair that matches your server from [releases](https://github.com/Vorn-MC/GroundRules/releases).

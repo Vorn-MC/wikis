@@ -1,0 +1,85 @@
+---
+title: Placement rules
+description: "How distance, flatness, relocation and terrain adaptation decide where a structure goes."
+order: 3
+---
+
+Ground Rules evaluates a structure candidate in four steps. A candidate must pass every enabled step.
+
+## 1. Distance
+
+Each structure set is compared with the other sets that are active in the dimension. When a set has `minGapChunks` greater than `0`, Ground Rules asks whether a higher-priority set already has a potential chunk within that radius.
+
+- The lower `priority` value wins; ties are broken by set ID.
+- Exempt sets are ignored, and the exempt set is never blocked.
+- `minGapChunks: 0` disables the check for that set.
+- By default, surface and aquatic structures keep a 4-chunk gap. Underground, Nether and End structures are exempt.
+
+A distance conflict rejects the candidate. Ground Rules does not move a structure closer to another set to resolve a conflict.
+
+## 2. Flatness
+
+For rules with `flatness.enabled`, Ground Rules samples a height grid around the chunk centre:
+
+- `footprintRadius` sets the radius.
+- `sampleStep` sets the distance between samples.
+- `heightmap` selects `WORLD_SURFACE_WG` or `OCEAN_FLOOR_WG`.
+
+Two metrics are computed:
+
+| Metric | Definition |
+| --- | --- |
+| Relief | `max height - min height` across the grid |
+| Slope | Largest height difference between adjacent samples, divided by the step |
+
+The site passes when `relief <= maxRelief`, `slope <= maxSlope`, and the fluid checks pass. Water and lava are rejected unless `allowWater` or `allowLava` is set.
+
+The early check uses heights predicted from the noise function, so it is deterministic and available before blocks are generated. It does not need a loaded chunk.
+
+<Callout type="note" title="Sampling is bounded">
+  The grid is kept small (5×5 or fewer samples) because every sample builds a noise column. Raising <code>footprintRadius</code> or lowering <code>sampleStep</code> costs generation time.
+</Callout>
+
+## 3. Relocation
+
+When flatness fails, relocation looks for another chunk in the same placement cell:
+
+1. The search stays inside `spacing` and respects `separation`, so it never takes a chunk from another set.
+2. Candidates are ordered by distance from the original, then by `x`, then by `z`. The order is deterministic.
+3. A candidate must pass the placement's own chunk restrictions.
+4. When `requireBiome` is true, at least one structure in the set must accept the candidate's biome.
+5. The candidate must pass the flatness check.
+
+`maxRadiusChunks` and `maxCandidates` bound the search. If no candidate passes, the structure is not generated at that site.
+
+<Callout type="tip" title="Transparent relocation">
+  <code>/locate</code> and the placement API only see the final chunk. When a structure is moved, the original chunk receives no <code>StructureStart</code>. Ground Rules never prints the original coordinate; <code>/groundrules why</code> shows the final chunk and how far it moved.
+</Callout>
+
+### When relocation cannot run
+
+If `spacing - separation <= 1`, the placement cell has no other chunk. Ground Rules keeps the vanilla candidate, logs a warning, and does not relocate. Exempt structures and custom placements keep vanilla behaviour.
+
+## 4. Terrain adaptation
+
+`adaptation` controls the structure's `TerrainAdjustment`:
+
+- `VANILLA` keeps the value from the structure definition.
+- `REJECT_STEEP` is the default: the flatness check is what refuses a steep site.
+- `FORCE_NONE` forces `TerrainAdjustment.NONE`, so the structure no longer carves or fills terrain.
+
+## What the rules compose with
+
+- **Datapacks** — Ground Rules never revives a structure a datapack refused. It only adds refusals and relocations.
+- **Vanilla structure sets** — spacing, separation and salt still come from the structure set. Ground Rules reads them; it does not rewrite them.
+- **Other worldgen mods** — any structure in the registry is indexed and classified. Modded structures can be tagged like vanilla ones.
+
+## Inspect a decision
+
+```text
+/groundrules why 0 0
+/groundrules list village
+/groundrules status
+```
+
+`why` prints the set, the final chunk, `valid`, how many chunks the structure moved, and the relief, slope, water and lava metrics.

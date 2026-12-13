@@ -1,0 +1,88 @@
+---
+title: Commands
+description: "The /groundrules command tree, permissions and diagnostic output."
+order: 5
+---
+
+Every command is available as `/groundrules` and as the short alias `/gr`.
+
+| Command | Permission | Effect |
+| --- | --- | --- |
+| `/groundrules status` | Gamemaster | Print the state, indexed structures, rule count and counters |
+| `/groundrules list [filter]` | Gamemaster | List structures and their effective rule |
+| `/groundrules tags` | Gamemaster | List each structure and its classification |
+| `/groundrules why <x> <z>` | Gamemaster | Explain the decision for the chunk at those block coordinates |
+| `/groundrules debug <on\|off>` | Gamemaster | Toggle verbose placement logging |
+| `/groundrules reload` | Admin | Reload the configuration and rebuild the structure index |
+| `/groundrules preset <light\|balanced\|strict>` | Admin | Write a preset to the configuration and reload |
+
+## status
+
+```text
+Ground Rules: enabled=true preset=balanced structures=84 rules=19 contexts=3
+Counters: relocation=1204 moved=317 fallback=12 distanceRejects=48 flatnessRejects=203
+Config: config/groundrules/config.json
+```
+
+`contexts` is the number of dimensions that have an active placement context. The counters reset when the server restarts.
+
+## list
+
+```text
+/groundrules list
+/groundrules list village
+```
+
+The optional filter is a case-insensitive substring match on the structure ID. Each line shows:
+
+```text
+minecraft:village_plains enabled=true priority=10 gap=4 flat=true(3,0.75) relocate=true tags=#groundrules:surface
+```
+
+## tags
+
+```text
+/groundrules tags
+```
+
+Prints one line per structure with its effective tags. Use it after adding a datapack tag to confirm the structure was classified as expected.
+
+## why
+
+```text
+/groundrules why <x> <z>
+```
+
+`why` takes block coordinates and looks at the chunk that contains them. It prints one line per structure set that has a decision for that chunk:
+
+```text
+minecraft:village structures=[minecraft:village_plains] final=(12,-4) valid=true moved=2 relief=2 slope=0.50 water=false lava=false
+```
+
+| Field | Meaning |
+| --- | --- |
+| `final` | The chunk where the structure will be placed |
+| `valid` | `false` when no candidate passed and the structure will not generate |
+| `moved` | Distance in chunks between the vanilla candidate and the final chunk |
+| `relief`, `slope` | Flatness metrics for the final candidate |
+| `water`, `lava` | Whether the sampled site contains water or lava |
+
+`why` does not print the vanilla coordinate when a structure was moved.
+
+## debug
+
+```text
+/groundrules debug on
+/groundrules debug off
+```
+
+Debug logging is rate-limited and should be enabled for short sessions only. It is also available as the `debug` key in the configuration.
+
+## reload and preset
+
+```text
+/groundrules reload
+/groundrules preset strict
+```
+
+`reload` reads `config/groundrules/config.json` again and rebuilds the structure index. `preset` writes one of the three presets to the file, then reloads. See [Presets](/groundrules/presets/).

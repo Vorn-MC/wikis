@@ -1,0 +1,77 @@
+---
+title: Classification
+description: "Default structure tags, the heuristic fallback and how to classify modded structures."
+order: 4
+---
+
+Ground Rules needs to know what kind of structure it is looking at before it can apply the right rule. Classification uses datapack tags first, then a heuristic.
+
+## Default tags
+
+Six tags ship in `data/groundrules/tags/worldgen/structure/`:
+
+| Tag | Structures |
+| --- | --- |
+| `#groundrules:surface` | Villages, desert and jungle pyramids, swamp huts, igloos, outposts, mansions, ruined portals, trail ruins, beached shipwrecks, abandoned camps |
+| `#groundrules:aquatic` | Monuments, ocean ruined portals, ocean ruins, shipwrecks |
+| `#groundrules:underground` | Ancient cities, trial chambers, mineshafts, strongholds, buried treasure |
+| `#groundrules:nether` | Fortresses, bastion remnants, nether fossils, nether ruined portals |
+| `#groundrules:end` | End cities |
+| `#groundrules:exempt` | Strongholds, mineshafts, buried treasure |
+
+Tags do not replace the rules. They select which rules apply. For example, `#groundrules:surface` enables flatness and relocation, while `#groundrules:exempt` disables the structure.
+
+## Heuristic fallback
+
+A structure with none of the six tags is classified from its definition:
+
+| Condition | Classified as |
+| --- | --- |
+| `TerrainAdjustment.BURY` or `ENCAPSULATE` | Underground |
+| Generation step `UNDERGROUND_DECORATION` | Underground |
+| `TerrainAdjustment.BEARD_THIN` or `BEARD_BOX` | Surface |
+| Anything else | Generic |
+
+A generic structure still goes through the distance filter, but flatness and relocation stay off. This keeps modded structures that do not follow vanilla conventions from being rejected.
+
+## Tag precedence
+
+`tagOrder` decides the order in which tag rules are applied. The default order is:
+
+```text
+surface → aquatic → nether → end → underground → exempt
+```
+
+Later tags can override earlier ones. If a structure is in both `surface` and `exempt`, the exempt rule wins because it comes last. Keep that order unless you have a reason to change it.
+
+## Classify a modded structure
+
+Add the structure to a Ground Rules tag with a datapack. Create the tag file in your datapack:
+
+```text
+data/groundrules/tags/worldgen/structure/surface.json
+```
+
+```json
+{
+  "replace": false,
+  "values": [
+    "mymod:desert_temple"
+  ]
+}
+```
+
+`"replace": false` adds to the built-in tag instead of replacing it. Reload the datapack, then run `/groundrules reload` and `/groundrules tags` to confirm the classification.
+
+<Callout type="note" title="Missing structures">
+  The built-in surface tag lists abandoned camps with <code>"required": false</code>. On a Minecraft version that does not have them, the tag still loads and the missing entries are ignored.
+</Callout>
+
+## Inspect classifications
+
+```text
+/groundrules tags
+/groundrules list <filter>
+```
+
+`tags` prints every indexed structure and its tags. `list` also shows the effective rule: `enabled`, `priority`, `gap`, `flat`, `relocate` and the tags that were used.

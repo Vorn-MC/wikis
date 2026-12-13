@@ -1,0 +1,53 @@
+---
+title: FAQ
+description: "Common questions about Ground Rules, existing worlds, datapacks and performance."
+order: 8
+---
+
+### Do clients need the mod?
+
+No. Ground Rules is server-side. A vanilla client can join a server that runs it. For single-player, install it in the client so the integrated server loads it.
+
+### Does it work on an existing world?
+
+Yes, for chunks that have not been generated yet. Structures already placed in existing chunks are not moved or removed.
+
+### Does it break vanilla structure sets?
+
+No. Ground Rules reads `spacing`, `separation` and `salt` from the structure set. It adds a distance filter and a flatness check on top; it does not rewrite the set.
+
+### Can a datapack do the same thing?
+
+Partly. A datapack can change spacing and terrain adaptation, but it cannot measure the terrain around a candidate, reject a slope or relocate a structure. Ground Rules does those and leaves datapack decisions intact.
+
+### Why are there fewer structures after I applied `strict`?
+
+`strict` raises the gap to 6 chunks and lowers the relief limit to 2 blocks. On steep seeds, no candidate in the placement cell passes, so the structure is skipped. Try `balanced` or raise `maxRelief`.
+
+### Does `/locate` show the original position?
+
+No. `/locate` sees the final chunk. When a structure was moved, the original chunk has no `StructureStart`, and `/groundrules why` never prints the original coordinate.
+
+### Are strongholds affected?
+
+No. Strongholds are in `#groundrules:exempt` and have priority `0`. Exempt structures keep vanilla behaviour.
+
+### Why is a modded structure ignored?
+
+It probably has no Ground Rules tag and no heuristic match, so it is classified as generic. Generic structures only use the distance filter. Add the structure to `#groundrules:surface`, `#groundrules:underground` or another tag with a datapack.
+
+### Does it work with other worldgen mods?
+
+Usually yes. Ground Rules indexes every structure in the registry and applies the same rules. If another mod also replaces structure placement, test the two together and check the log for the first error.
+
+### Is it compatible with NeoForge?
+
+No. Ground Rules supports Fabric and Forge only.
+
+### Does it cost generation time?
+
+The flatness check samples predicted heights, and results are cached per placement cell. Raising `sampleStep` or lowering `footprintRadius` reduces the cost. Relocation only runs when a candidate fails flatness.
+
+### Where do I report a bug?
+
+Open an issue on [Vorn-MC/GroundRules](https://github.com/Vorn-MC/GroundRules/issues) with the Minecraft version, loader version, `config/groundrules/config.json`, the seed and the log.
