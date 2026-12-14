@@ -48,7 +48,7 @@ The elevation planner clamps surface steps to the grade limit. It detects water 
 
 ## 5. Branches
 
-When `enableBranchRoads` is on, a settlement with spare road capacity can join an existing ready road instead of connecting settlement-to-settlement. The planner finds a surface waypoint within `branchMaxDistance`, at least `branchMinLength` away and at a wide enough angle. It splits the existing segment into two ready segments at a new junction node, then plans one branch from the settlement to that junction. Junction nodes are excluded from settlement counts and cannot be used as a shortcut to another junction.
+When `enableBranchRoads` and `enableTerrainAdaptiveRoads` are on, a settlement with spare road capacity can join an existing ready road instead of connecting settlement-to-settlement. The planner finds a surface waypoint within `branchMaxDistance`, at least `branchMinLength` away and at a wide enough angle. It splits the existing segment into two ready segments at a new junction node, then plans one branch from the settlement to that junction. Junction nodes are excluded from settlement counts and cannot be used as a shortcut to another junction.
 
 ## 6. Road building
 
