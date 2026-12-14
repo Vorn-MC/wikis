@@ -1,0 +1,130 @@
+---
+title: Configuration
+description: "Configure settlement discovery, pathfinding, roads, bridges, tunnels and decorations."
+order: 3
+---
+
+Wayweaver reads `config/wayweaver/config.json`. The file is created with defaults on first launch. If `config/roads.json` exists from a pre-2.0.0 build, Wayweaver copies it to the new path once. Every value is clamped on load, so an out-of-range number cannot break the server.
+
+After editing the file, run `/wayweaver reload` as an operator, or restart the server.
+
+## Settlement discovery
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `structuresToConnect` | `#minecraft:village` | Comma-separated structure tags (`#namespace:tag`) and exact structure IDs |
+| `initialScanRadius` | `2500` | Radius in blocks for the first settlement scan around spawn |
+| `maxTrackedSettlements` | `0` | Maximum tracked settlements; `0` means unlimited |
+| `settlementMergeRadius` | `48` | Settlements closer than this are merged |
+| `defaultSettlementClearance` | `40` | Clearance used when a structure does not report its own bounds |
+| `enableDynamicDiscovery` | `true` | Scan for new structures near players |
+| `dynamicDiscoveryRadius` | `2048` | Radius in blocks for dynamic scans |
+| `dynamicScanIntervalSeconds` | `2` | Seconds between dynamic scan attempts |
+
+## Network layout
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `maxConnectionDistance` | `2000` | Maximum distance between two connected settlements |
+| `enableSecondaryRoads` | `true` | Add secondary links inside the network |
+| `secondaryRoadDistancePercent` | `60` | Secondary links must be shorter than this percentage of the main limit |
+| `maxRoadsPerSettlement` | `3` | Maximum active roads per settlement |
+| `secondaryMinDetourPercent` | `165` | Minimum detour before a secondary link is useful |
+| `enableJunctionSnapping` | `true` | Snap junctions to existing roads |
+
+## Pathfinding
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `pathfindingThreads` | `0` | Worker threads; `0` uses the common pool |
+| `maxHeightStep` | `4` | Maximum height change per path step |
+| `avoidLoadedChunks` | `true` | Avoid planning through loaded chunks |
+| `buildingAvoidanceMargin` | `5` | Extra distance kept from buildings |
+| `waterAvoidanceStrength` | `100` | Cost multiplier for water |
+| `slopeAvoidanceStrength` | `100` | Cost multiplier for slopes |
+| `roadStraightness` | `100` | Cost multiplier for direction changes |
+| `pathfindingStepSize` | `4` | Grid step size in blocks |
+| `pathfindingMaxExpansions` | `20000` | Search budget per path |
+
+## Roads and protection
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `allowArtificialRoads` | `true` | Build paved roads |
+| `allowNaturalRoads` | `true` | Build natural-looking road sections |
+| `artificialRoadChancePercent` | `50` | Chance that a section is paved |
+| `roadWidth` | `3` | Road width in blocks |
+| `enableRoadVariation` | `true` | Vary the road surface |
+| `enableRoadSlabs` | `false` | Use slabs in the road surface |
+| `enableRoadFoundations` | `true` | Add foundations below the road |
+| `roadWeatheringPercent` | `100` | Amount of weathering |
+| `naturalRoadDensityPercent` | `50` | Surface density for natural roads |
+| `naturalRoadEdgeDensityPercent` | `40` | Edge density for natural roads |
+| `placeWaypointsOnly` | `false` | Place only waypoints, without a full road |
+| `waypointSpacing` | `24` | Distance between waypoints |
+| `clearSnowOnRoads` | `true` | Remove snow from the road surface |
+| `preventTreesOnRoads` | `true` | Keep trees out of the road corridor |
+| `treeClearanceMargin` | `2.2` | Extra clearance around trees |
+| `roadHeadroomHeight` | `4` | Clear height above the road |
+
+## Bridges
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `enableBridges` | `true` | Build bridges over water and valleys |
+| `enableBridgeSlabs` | `false` | Use slabs in the bridge deck |
+| `minBridgeDrop` | `5` | Minimum drop before a bridge is considered |
+| `bridgeMinWaterDepth` | `2` | Minimum water depth for a water bridge |
+| `minBridgeLength` | `10` | Minimum bridge length |
+| `maxBridgeLength` | `80` | Maximum bridge length |
+| `maxBridgeArchHeight` | `5` | Maximum arch height |
+| `bridgePierSpacing` | `9` | Distance between bridge piers |
+| `enableBridgeRailings` | `true` | Add railings |
+| `enableBridgeLanterns` | `true` | Add lanterns |
+
+## Tunnels
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `enableMountainTunnels` | `false` | Cut tunnels through mountains |
+| `minTunnelMountainHeight` | `8` | Minimum mountain height for a tunnel |
+| `maxTunnelHeightDiff` | `8` | Maximum height difference through the tunnel |
+| `maxTunnelLength` | `50` | Maximum tunnel length |
+| `enableTunnelPortals` | `true` | Build tunnel portals |
+| `enableTunnelSupports` | `true` | Add supports |
+| `tunnelSupportSpacing` | `8` | Distance between supports |
+| `enableTunnelLanterns` | `true` | Add lanterns |
+
+## Decorations
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `enableLampposts` | `true` | Place lampposts along roads |
+| `lamppostSpacing` | `56` | Distance between lampposts |
+| `enableWaterBuoys` | `true` | Place buoys on water roads |
+| `distanceBetweenBuoys` | `20` | Distance between buoys |
+| `enableDistanceSigns` | `true` | Place distance signs |
+| `nextVillageSignText` | `----------/Next Village/%d m/----------` | Sign text; `%d` is the distance |
+| `welcomeSignText` | `----------/Welcome/Traveller/----------` | Welcome sign text |
+| `enableCrossroads` | `true` | Build crossroads |
+| `minCrossroadSpacing` | `80` | Minimum distance between crossroads |
+| `enableCrossroadLamps` | `true` | Add lamps at crossroads |
+| `enableCrossroadSigns` | `true` | Add signs at crossroads |
+| `crossroadSignText` | `-> %s/Village/%d m/----------` | Crossroad sign text; `%s` is the direction and `%d` the distance |
+
+## Example
+
+A minimal file that connects villages within 1,500 blocks and disables mountain tunnels:
+
+```json
+{
+  "structuresToConnect": "#minecraft:village",
+  "initialScanRadius": 2500,
+  "maxConnectionDistance": 1500,
+  "roadWidth": 3,
+  "enableBridges": true,
+  "enableMountainTunnels": false
+}
+```
+
+The generated file contains every option. Missing keys use their defaults. If the file is malformed, Wayweaver falls back to defaults and logs the failure.

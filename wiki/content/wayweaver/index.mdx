@@ -1,0 +1,46 @@
+---
+title: Wayweaver
+description: "Scenic, terrain-following roads between villages and structures for Minecraft 26.1.2."
+order: 0
+---
+
+**Wayweaver** plans and builds scenic roads between villages and other structures. It samples the terrain, builds a settlement graph, finds a path, then places road blocks, bridges, tunnels and roadside decorations.
+
+<Callout type="warning" title="Early development">
+  Wayweaver is in early development. Back up your world before using it on a world you care about.
+</Callout>
+
+## At a glance
+
+| Property | Value |
+| --- | --- |
+| Minecraft | 26.1.2 |
+| Loader | Fabric |
+| Java | 25 |
+| Mod ID | `wayweaver` |
+| Data namespace | `wayweaver` |
+| Config file | `config/wayweaver/config.json` |
+| Command | `/wayweaver reload` |
+| Side | Client and server |
+| Licence | CC0-1.0 |
+
+## What it does
+
+- **Settlement discovery** — scans random-spread structures such as villages around spawn, then keeps discovering structures near players.
+- **Biome-aware palettes** — grass paths, podzol, sand, red sand, snow, mud, moss, stone bricks, sandstone and matching wood families.
+- **Network planning** — connects nearby settlements, adds secondary links and avoids duplicate or crossing roads.
+- **Terrain-aware pathfinding** — follows the surface, avoids steep slopes, water and buildings, and keeps roads reasonably straight.
+- **Bridges and tunnels** — spans water and valleys, and optionally cuts tunnels through mountains.
+- **Road surfaces and decorations** — builds a configurable road width with weathering, lampposts, buoys, distance signs and crossroads.
+- **World protection** — keeps roads out of structure pieces, clears snow from roads and keeps trees out of the road corridor.
+- **Administration** — `/wayweaver status|settlements|list|nearest|generate|rescan|clear|reload|save|debug|deletenear`.
+
+## Compatibility note
+
+Version 2.0.0 uses the mod ID and data namespace `wayweaver`. Pre-release builds used `roads`, so worlds and datapacks created with those builds are not compatible. The configuration file is copied from `config/roads.json` to `config/wayweaver/config.json` once.
+
+## Next steps
+
+- [Install Wayweaver](/wayweaver/installation/)
+- [Configure the road network](/wayweaver/configuration/)
+- [Understand how it works](/wayweaver/how-it-works/)

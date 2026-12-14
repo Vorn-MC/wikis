@@ -1,0 +1,41 @@
+---
+title: Installation
+description: "Install Wayweaver on a Fabric client or server for Minecraft 26.1.2."
+order: 1
+---
+
+## Requirements
+
+| Component | Version |
+| --- | --- |
+| Minecraft | 26.1.2 |
+| Fabric Loader | 0.20.1 or newer |
+| Fabric API | 0.155.5+26.1.2 or newer |
+| Fabric Language Kotlin | 1.14.4 or newer |
+| Java | 25 |
+
+## Single-player
+
+1. Install Fabric Loader 0.20.1 or newer for Minecraft 26.1.2.
+2. Put Fabric API, Fabric Language Kotlin and the Wayweaver jar in the `mods` folder.
+3. Start the game.
+
+Wayweaver runs on the integrated server. The client needs the mod so the integrated server loads it.
+
+## Dedicated server
+
+1. Install Fabric Loader 0.20.1 or newer on the server.
+2. Put Fabric API, Fabric Language Kotlin and the Wayweaver jar in the server `mods` folder.
+3. Start the server.
+
+For multiplayer, install Wayweaver on both the client and the server. The mod is not client-only.
+
+## Verify the install
+
+- The log contains a `Wayweaver` logger line when the server starts.
+- `config/wayweaver/config.json` is created on first launch.
+- `/wayweaver reload` is available to operators.
+
+## Updating from a `roads` build
+
+Wayweaver 2.0.0 changed the mod ID and data namespace from `roads` to `wayweaver`. Remove the old jar, install the new jar, and start a new world or migrate the old `roads` data manually. Existing `roads` worlds are not loaded by the new namespace.

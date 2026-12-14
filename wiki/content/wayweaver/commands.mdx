@@ -1,0 +1,38 @@
+---
+title: Commands
+description: "Wayweaver commands and permissions."
+order: 2
+---
+
+All commands require permission level 2 (gamemaster or moderator). `/wayweaver` is the only command.
+
+| Command | Description |
+| --- | --- |
+| `/wayweaver status` | Settlement, road, scan and pathfinding counters |
+| `/wayweaver settlements` | List discovered settlements |
+| `/wayweaver list` | List roads and their status |
+| `/wayweaver nearest` | Show the nearest discovered settlement |
+| `/wayweaver generate` | Queue pathfinding for the next planned road |
+| `/wayweaver rescan [clear]` | Rescan the configured area, optionally clearing the network first |
+| `/wayweaver clear confirm` | Delete the whole road network |
+| `/wayweaver reload` | Reload the configuration and re-resolve structures |
+| `/wayweaver save` | Force a save of the network |
+| `/wayweaver debug <id>` | Dump a road's waypoints and modes |
+| `/wayweaver deletenear` | Delete the nearest road within 128 blocks of the player |
+
+## Examples
+
+```text
+/wayweaver status
+/wayweaver nearest
+/wayweaver rescan
+/wayweaver rescan true
+/wayweaver generate
+/wayweaver reload
+```
+
+## Reload behaviour
+
+`/wayweaver reload` reads `config/wayweaver/config.json` again and re-resolves `structuresToConnect`. Existing roads in the world are not rebuilt. New planning and construction use the new values.
+
+If the file is missing, Wayweaver writes a default file. If the file is malformed, Wayweaver falls back to defaults and logs the failure.

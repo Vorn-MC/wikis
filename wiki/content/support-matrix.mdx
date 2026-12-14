@@ -1,6 +1,6 @@
 ---
 title: Support matrix
-description: "Minecraft versions, loaders, Java versions and config paths for Invsize, StackableTools and Ground Rules."
+description: "Minecraft versions, loaders, Java versions and config paths for Invsize, StackableTools, Ground Rules and Wayweaver."
 order: 1
 ---
 
@@ -9,6 +9,7 @@ order: 1
 | [Invsize](/invsize/) | 1.20.1 | Fabric, Forge 47.x | 17 | `config/invsize/config.json` |
 | [StackableTools](/stackabletools/) | 1.20 – 26.3 | Fabric, NeoForge, Horizon | 17 – 25 | `config/stackabletools.toml` |
 | [Ground Rules](/groundrules/) | 26.1 – 26.4 | Fabric, Forge | 25 | `config/groundrules/config.json` |
+| [Wayweaver](/wayweaver/) | 26.1.2 | Fabric | 25 | `config/wayweaver/config.json` |
 
 ## Side and compatibility notes
 
@@ -21,9 +22,13 @@ order: 1
 - **Ground Rules** is server-side by default. A dedicated server only needs the mod on the server;
   single-player needs it in the client so the integrated server loads it. NeoForge is out of
   scope.
+- **Wayweaver** runs on both sides. Install it on the client and the server for multiplayer.
+  Version 2.0.0 changed the mod ID and data namespace from `roads` to `wayweaver`, so worlds
+  created with pre-release `roads` builds are not compatible.
 
 ## Version-specific pages
 
 - [Invsize supported versions](/invsize/supported-versions/)
 - [StackableTools supported versions](/stackabletools/supported-versions/)
 - [Ground Rules supported versions](/groundrules/supported-versions/)
+- [Wayweaver supported versions](/wayweaver/supported-versions/)
