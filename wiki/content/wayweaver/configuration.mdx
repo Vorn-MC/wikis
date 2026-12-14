@@ -31,6 +31,11 @@ After editing the file, run `/wayweaver reload` as an operator, or restart the s
 | `maxRoadsPerSettlement` | `3` | Maximum active roads per settlement |
 | `secondaryMinDetourPercent` | `165` | Minimum detour before a secondary link is useful |
 | `enableJunctionSnapping` | `true` | Snap junctions to existing roads |
+| `enableBranchRoads` | `true` | Allow settlements to branch onto an existing road |
+| `branchMaxDistance` | `600` | Maximum distance from a settlement to a branch point |
+| `branchMinLength` | `60` | Minimum branch length |
+| `branchMinAngleDegrees` | `30` | Minimum angle between a branch and the existing road |
+| `maxBranchRoadsPerSettlement` | `1` | Branch limit per settlement per planning pass |
 
 ## Pathfinding
 
@@ -45,6 +50,11 @@ After editing the file, run `/wayweaver reload` as an operator, or restart the s
 | `roadStraightness` | `100` | Cost multiplier for direction changes |
 | `pathfindingStepSize` | `4` | Grid step size in blocks |
 | `pathfindingMaxExpansions` | `20000` | Search budget per path |
+| `enableTerrainAdaptiveRoads` | `true` | Use the strict terrain-first router and validated smoother |
+| `maxRoadGradePercent` | `25` | Maximum sustained grade for surface roads |
+| `terrainReliefAvoidance` | `100` | Weight for relief, ravine and peak penalties |
+| `enableSwitchbacks` | `true` | Allow hairpins when climbing |
+| `curveSmoothingPasses` | `2` | Number of corner-rounding passes |
 
 ## Roads and protection
 

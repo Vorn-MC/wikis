@@ -25,22 +25,32 @@ The graph and segment state are stored in the level's saved data under the `wayw
 
 ## 3. Pathfinding
 
-Each planned segment runs an A* search over a grid:
+Each planned segment first runs a strict, terrain-only A* search over a grid. The search state includes the current heading, so the cost can reward gentle turns and allow a hairpin when climbing.
 
+- a cached cost field stores height, relief, slope, ravine and peak metrics per cell;
+- `maxRoadGradePercent` rejects steps that climb too fast and catches sustained climbs over a sliding window;
+- water, ravines, peaks, buildings and loaded chunks are avoided;
+- `terrainReliefAvoidance`, `slopeAvoidanceStrength`, `waterAvoidanceStrength` and `roadStraightness` shape the cost;
+- `enableSwitchbacks` makes hairpins cheaper when they are the only way up;
 - `pathfindingStepSize` controls the grid resolution;
-- `maxHeightStep` rejects steep steps;
-- `slopeAvoidanceStrength`, `waterAvoidanceStrength` and `roadStraightness` shape the cost;
-- `buildingAvoidanceMargin` keeps the path away from buildings;
 - `pathfindingMaxExpansions` caps the search budget;
 - `pathfindingThreads` controls the worker pool.
 
+If the strict route fails, Wayweaver retries with bridges or tunnels only when the matching feature is enabled. If neither is enabled, the segment fails instead of crossing the obstacle. Set `enableTerrainAdaptiveRoads` to `false` to use the previous routing behaviour.
+
 The search is deterministic for the same terrain, seed and configuration.
 
-## 4. Elevation, bridges and tunnels
+## 4. Curves, elevation, bridges and tunnels
 
-The elevation planner smooths the surface profile. It detects water and valleys for bridges, and mountains for tunnels when `enableMountainTunnels` is on. Bridges can have arches, piers, railings and lanterns. Tunnels can have portals, supports and lanterns.
+After A*, Wayweaver rounds each corner with a quadratic curve. Every sampled point is checked against water, ravines, peaks, buildings and the grade limit. An invalid corner stays sharp, and a smoothed path that fails final validation falls back to the dense A* path.
 
-## 5. Road building
+The elevation planner clamps surface steps to the grade limit. It detects water and valleys for bridges, and mountains for tunnels when `enableMountainTunnels` is on. Bridges can have arches, piers, railings and lanterns. Tunnels can have portals, supports and lanterns. Strict terrain-only paths never contain bridges or tunnels.
+
+## 5. Branches
+
+When `enableBranchRoads` is on, a settlement with spare road capacity can join an existing ready road instead of connecting settlement-to-settlement. The planner finds a surface waypoint within `branchMaxDistance`, at least `branchMinLength` away and at a wide enough angle. It splits the existing segment into two ready segments at a new junction node, then plans one branch from the settlement to that junction. Junction nodes are excluded from settlement counts and cannot be used as a shortcut to another junction.
+
+## 6. Road building
 
 The builder places the road surface with the configured width and weathering. It can clear snow, keep trees out of the corridor, add foundations and place decorations:
 
@@ -49,6 +59,6 @@ The builder places the road surface with the configured width and weathering. It
 - distance signs and welcome signs;
 - crossroads with lamps and signs.
 
-## 6. Persistence
+## 7. Persistence
 
 The network is saved in the level's `SavedData` as JSON. Unknown fields are ignored and missing fields fall back to defaults, so a world can survive small format changes. Existing roads are not rebuilt when you change the configuration; only new planning and construction use the new values.
