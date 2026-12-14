@@ -61,4 +61,4 @@ The builder places the road surface with the configured width and weathering. It
 
 ## 7. Persistence
 
-The network is saved in the level's `SavedData` as JSON. Unknown fields are ignored and missing fields fall back to defaults, so a world can survive small format changes. Existing roads are not rebuilt when you change the configuration; only new planning and construction use the new values.
+The network is saved in the level's `SavedData` as JSON inside an NBT byte array, so large networks are not limited by the NBT string size. Older string saves still load. Unknown fields are ignored and missing fields fall back to defaults, so a world can survive small format changes. Existing roads are not rebuilt when you change the configuration; only new planning and construction use the new values.
