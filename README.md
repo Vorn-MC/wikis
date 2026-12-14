@@ -5,6 +5,7 @@ MDX documentation for the Vorn-MC Minecraft mods, published at https://vorn-mc.g
 - **Invsize** — configurable inventory size for Minecraft 1.20.1 (Fabric, Forge).
 - **StackableTools** — stackable tools, potions and enchanted books (Fabric, NeoForge, Horizon).
 - **Ground Rules** — smarter structure placement for Minecraft 26.x (Fabric, Forge).
+- **Wayweaver** — scenic, terrain-following roads between villages and structures (Fabric, 26.1.2).
 
 See the [support matrix](https://vorn-mc.github.io/wikis/support-matrix/) for Minecraft versions, loaders, Java versions and config paths.
 
@@ -46,5 +47,6 @@ GitHub Free only enables wikis on public repositories, and a wiki must be initia
 | StackableTools | public | https://github.com/Vorn-MC/StackableTools/wiki |
 | Invsize | public | https://github.com/Vorn-MC/Invsize/wiki |
 | Ground Rules | public | https://github.com/Vorn-MC/GroundRules/wiki |
+| Wayweaver | private | Site only (private repositories need a paid GitHub plan for wikis) |
 
-All three wikis are initialised. `npm run wiki:sync` keeps them up to date and mirrors each mod's pages to a multi-file gist; the gist IDs are stored in `wiki/.gists.json`.
+The three public mod wikis are initialised. `npm run wiki:sync` keeps them up to date and mirrors each mod's pages to a multi-file gist; the gist IDs are stored in `wiki/.gists.json`. Wayweaver is private, so its pages are published on the site only until the repository becomes public or moves to a plan with private wikis.
