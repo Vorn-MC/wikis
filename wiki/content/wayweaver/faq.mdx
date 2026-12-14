@@ -1,0 +1,41 @@
+---
+title: FAQ
+description: "Common questions about Wayweaver."
+order: 7
+---
+
+## Does Wayweaver replace villages or structures?
+
+No. It reads the structure registry and builds roads between structures. It does not change structure placement.
+
+## Does it work with datapacks?
+
+Yes, as long as the datapack adds structures with random-spread placement. Add their tag or exact ID to `structuresToConnect`.
+
+## Does it work on a server?
+
+Yes. Install it on the server and on every client. The mod runs on both sides.
+
+## Does it work in an existing world?
+
+Yes, but only new planning and construction use Wayweaver. Existing roads are not rebuilt when you change the configuration.
+
+## Can I remove roads?
+
+Wayweaver does not remove roads automatically. Back up the world before testing, and use a world editor or a backup if you need to undo a road.
+
+## Why is the first scan slow?
+
+The initial scan covers a large radius around spawn in 512-block regions. It runs in batches on a worker thread to keep the server responsive. Lower `initialScanRadius` for a faster first scan.
+
+## Can I connect only specific structures?
+
+Yes. Set `structuresToConnect` to a comma-separated list of tags and IDs, for example `#minecraft:village,minecraft:pillager_outpost`.
+
+## Why do `/roads` and `/settlementroads` still work?
+
+They are aliases for `/wayweaver`, kept for compatibility with older documentation and the original Settlement Roads command names.
+
+## Does it work with other road mods?
+
+It is not designed to coordinate with other road mods. Back up the world and test on a copy first.

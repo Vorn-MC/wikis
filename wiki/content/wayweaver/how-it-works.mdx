@@ -1,0 +1,54 @@
+---
+title: How it works
+description: "From settlement scan to road blocks, bridges, tunnels and decorations."
+order: 4
+---
+
+Wayweaver runs on the logical server. It keeps a road network per dimension in saved data, plans connections between settlements, and builds one segment at a time.
+
+## 1. Settlement scan
+
+Wayweaver resolves `structuresToConnect` against the structure registry. Tags and exact IDs are supported. It keeps only structures with random-spread placement, because those have a predictable placement grid.
+
+The first scan covers `initialScanRadius` blocks around the world spawn. The world is divided into 512-block regions, scanned in batches on a worker thread. A dynamic scan later checks regions near players.
+
+## 2. Network graph
+
+Each settlement becomes a node with its position, structure ID, exits and building bounds. Nearby settlements are merged. The planner:
+
+- connects the closest pairs first;
+- skips pairs that already have a road, that would cross an existing road, or that lie behind another settlement;
+- optionally adds secondary links when they are shorter than `secondaryRoadDistancePercent` of the main limit and the detour is worthwhile;
+- limits active roads per settlement with `maxRoadsPerSettlement`.
+
+The graph and segment state are stored in the level's saved data under the `wayweaver` namespace.
+
+## 3. Pathfinding
+
+Each planned segment runs an A* search over a grid:
+
+- `pathfindingStepSize` controls the grid resolution;
+- `maxHeightStep` rejects steep steps;
+- `slopeAvoidanceStrength`, `waterAvoidanceStrength` and `roadStraightness` shape the cost;
+- `buildingAvoidanceMargin` keeps the path away from buildings;
+- `pathfindingMaxExpansions` caps the search budget;
+- `pathfindingThreads` controls the worker pool.
+
+The search is deterministic for the same terrain, seed and configuration.
+
+## 4. Elevation, bridges and tunnels
+
+The elevation planner smooths the surface profile. It detects water and valleys for bridges, and mountains for tunnels when `enableMountainTunnels` is on. Bridges can have arches, piers, railings and lanterns. Tunnels can have portals, supports and lanterns.
+
+## 5. Road building
+
+The builder places the road surface with the configured width and weathering. It can clear snow, keep trees out of the corridor, add foundations and place decorations:
+
+- lampposts along the road;
+- buoys on water;
+- distance signs and welcome signs;
+- crossroads with lamps and signs.
+
+## 6. Persistence
+
+The network is saved in the level's `SavedData` as JSON. Unknown fields are ignored and missing fields fall back to defaults, so a world can survive small format changes. Existing roads are not rebuilt when you change the configuration; only new planning and construction use the new values.

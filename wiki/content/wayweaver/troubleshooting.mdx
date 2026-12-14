@@ -1,0 +1,41 @@
+---
+title: Troubleshooting
+description: "Fix missing roads, slow scans, ignored configuration and old-world compatibility."
+order: 6
+---
+
+## No roads appear
+
+- The first settlement scan runs in batches. Wait for the log message that reports how many settlements were found.
+- Check `initialScanRadius`. A small radius can find too few settlements.
+- Check `structuresToConnect`. The default is `#minecraft:village`; use a tag or exact structure ID that exists in your datapack.
+- Check `maxConnectionDistance`. Settlements farther apart than this are not connected.
+- If you disabled `enableDynamicDiscovery`, new structures near players are not found.
+
+## Roads stop at water or mountains
+
+- Bridges need `enableBridges` and enough drop or water depth. Lower `minBridgeDrop` or `bridgeMinWaterDepth` to make bridges more likely.
+- Tunnels are off by default. Set `enableMountainTunnels` to `true` and check `minTunnelMountainHeight`, `maxTunnelHeightDiff` and `maxTunnelLength`.
+
+## The server is slow
+
+- Lower `initialScanRadius` and `dynamicDiscoveryRadius`.
+- Set `enableDynamicDiscovery` to `false` if you do not need new settlements near players.
+- Lower `pathfindingMaxExpansions` or increase `pathfindingStepSize`.
+- Set `pathfindingThreads` to a small number instead of leaving it at `0` on a busy server.
+- Pre-generate the world so the sampler does not load chunks while planning.
+
+## The configuration is ignored
+
+- Edit `config/wayweaver/config.json`, not a file in the world folder.
+- Run `/wayweaver reload` after saving, or restart the server.
+- Check `/wayweaver status` for the active configuration and scan state.
+- A malformed file falls back to defaults. Check the server log for a parsing error.
+
+## An old world does not load
+
+Wayweaver 2.0.0 changed the mod ID and data namespace from `roads` to `wayweaver`. Worlds created with a pre-release `roads` build need a new world or a manual data migration.
+
+## The game crashes
+
+Remove Wayweaver, start the game, and check the log for the stack trace. Report the issue with the Wayweaver version, Minecraft version, Fabric Loader version, the full log and your configuration file.

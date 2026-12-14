@@ -1,0 +1,40 @@
+---
+title: Contributing
+description: "Build Wayweaver, run the checks and follow the Vorn-MC conventions."
+order: 8
+---
+
+## Build
+
+You need JDK 25.
+
+```bash
+./gradlew build
+```
+
+The jar is written to `build/libs/`. The build uses Kotlin DSL and the versions in `gradle/libs.versions.toml`.
+
+## Checks
+
+CI runs the reusable Fabric build and the metadata lint on every pull request and on `main`. Run the build locally before pushing when a JDK 25 is available.
+
+## Conventions
+
+Read [Vorn-MC/.github/AGENTS.md](https://github.com/Vorn-MC/.github/blob/main/AGENTS.md). The shared rules apply:
+
+- English only in code, comments, commit messages and documentation.
+- Small, focused commits.
+- Push the working branch after every commit so CI runs early.
+- Never push directly to `main`; open the pull request early.
+
+## Changes
+
+- Keep the mod ID and data namespace `wayweaver` in sync with `fabric.mod.json`, the mixin config, the feature IDs and `data/wayweaver`.
+- Update `CHANGELOG.md` for behaviour or configuration changes.
+- Update the wiki page when a feature, option or command changes.
+- Add or update a test in `src/test/kotlin/dev/vornmc/wayweaver/CoreTest.kt` when you change pathfinding, planning, graph or configuration logic.
+- Keep `/roads` and `/settlementroads` as aliases when you add a `/wayweaver` subcommand.
+
+## Issues
+
+Report bugs with the Wayweaver version, Minecraft version, Fabric Loader version, the full log and the configuration file.
