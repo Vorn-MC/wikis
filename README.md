@@ -6,6 +6,8 @@ MDX documentation for the Vorn-MC Minecraft mods, published at https://vorn-mc.g
 - **StackableTools** — stackable tools, potions and enchanted books (Fabric, NeoForge, Horizon).
 - **Ground Rules** — smarter structure placement for Minecraft 26.x (Fabric, Forge).
 
+See the [support matrix](https://vorn-mc.github.io/wikis/support-matrix/) for Minecraft versions, loaders, Java versions and config paths.
+
 ## Structure
 
 - `wiki/content/` — MDX sources, one directory per mod.

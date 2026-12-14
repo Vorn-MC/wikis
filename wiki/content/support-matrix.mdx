@@ -1,0 +1,29 @@
+---
+title: Support matrix
+description: "Minecraft versions, loaders, Java versions and config paths for Invsize, StackableTools and Ground Rules."
+order: 1
+---
+
+| Mod | Minecraft | Loaders | Java | Config |
+| --- | --- | --- | --- | --- |
+| [Invsize](/invsize/) | 1.20.1 | Fabric, Forge 47.x | 17 | `config/invsize/config.json` |
+| [StackableTools](/stackabletools/) | 1.20 – 26.3 | Fabric, NeoForge, Horizon | 17 – 25 | `config/stackabletools.toml` |
+| [Ground Rules](/groundrules/) | 26.1 – 26.4 | Fabric, Forge | 25 | `config/groundrules/config.json` |
+
+## Side and compatibility notes
+
+- **Invsize** changes the player inventory, so the client and server must run the mod with the
+  same `maxRows`. Existing `config/inventorysize.json` files are copied to the new path on first
+  launch.
+- **StackableTools** runs on both sides. The NeoForge build covers 1.20.4–1.20.6, 1.21.1–1.21.8,
+  1.21.9–1.21.11 and 26.1–26.3; the Fabric build covers the full range in the table. Horizon is
+  the native Rust port for 26.3.
+- **Ground Rules** is server-side by default. A dedicated server only needs the mod on the server;
+  single-player needs it in the client so the integrated server loads it. NeoForge is out of
+  scope.
+
+## Version-specific pages
+
+- [Invsize supported versions](/invsize/supported-versions/)
+- [StackableTools supported versions](/stackabletools/supported-versions/)
+- [Ground Rules supported versions](/groundrules/supported-versions/)

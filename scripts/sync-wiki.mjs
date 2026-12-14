@@ -62,6 +62,7 @@ function wikiMarkdown(page, pages, mod) {
     if (clean === '/') return `${SITE}/`
     const found = byUrl.get(clean)
     if (!found) return url
+    if (!found.mod) return `${SITE}${clean}`
     if (found.mod === mod.slug) return wikiName(found.slug, mod)
     const other = MODS.find((m) => m.slug === found.mod)
     return `https://github.com/Vorn-MC/${other.repo}/wiki/${wikiName(found.slug, other)}`
