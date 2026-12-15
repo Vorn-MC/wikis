@@ -59,20 +59,22 @@ function convertCallouts(body) {
 function wikiMarkdown(page, pages, mod) {
   const byUrl = new Map(pages.map((p) => [p.url, p]))
   const target = (url) => {
-    const clean = url.endsWith('/') ? url : `${url}/`
-    if (clean === '/') return `${SITE}/`
+    const [path, hash] = url.split('#')
+    const clean = path.endsWith('/') ? path : `${path}/`
+    const suffix = hash ? `#${hash}` : ''
+    if (clean === '/') return `${SITE}/${suffix}`
     const found = byUrl.get(clean)
     if (!found) return url
-    if (!found.mod) return `${SITE}${clean}`
-    if (found.mod === mod.slug) return wikiName(found.slug, mod)
+    if (!found.mod) return `${SITE}${clean}${suffix}`
+    if (found.mod === mod.slug) return `${wikiName(found.slug, mod)}${suffix}`
     const other = MODS.find((m) => m.slug === found.mod)
-    return `https://github.com/Vorn-MC/${other.repo}/wiki/${wikiName(found.slug, other)}`
+    return `https://github.com/Vorn-MC/${other.repo}/wiki/${wikiName(found.slug, other)}${suffix}`
   }
 
   let body = convertCallouts(page.body)
   body = body.replace(/<code>(.*?)<\/code>/g, '`$1`')
   body = body.replace(/<Badge>(.*?)<\/Badge>/g, '$1')
-  body = body.replace(/\]\((\/wiki\/[^)\s]*)\)/g, (_, url) => `](${target(url)})`)
+  body = body.replace(/\]\((\/[^)\s]*)\)/g, (_, url) => `](${target(url)})`)
   body = body.trim()
   return `${body}\n`
 }
