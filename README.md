@@ -34,6 +34,7 @@ Pages use MDX. `Callout` and `Badge` are the only custom components. Internal li
 npm install
 npm run build      # writes _site/
 npm run wiki:sync  # pushes wikis and updates gists (needs a token)
+npm run wiki:sync -- --mod=wayweaver --gist-only  # update one mod's gist only
 ```
 
 `wiki:sync` reads `WIKI_TOKEN` (or `GITHUB_PAT`), which must have `repo` and `gist` scopes. GitHub does not expose an API to create wiki pages, so each wiki must contain one page before the first sync.

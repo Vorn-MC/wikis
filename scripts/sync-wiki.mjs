@@ -8,6 +8,8 @@ const root = process.cwd()
 const GISTS_FILE = path.join(root, 'wiki/.gists.json')
 const TOKEN = process.env.WIKI_TOKEN || process.env.GITHUB_PAT || process.env.GITHUB_TOKEN
 const DRY = process.argv.includes('--dry-run')
+const GIST_ONLY = process.argv.includes('--gist-only')
+const ONLY_MOD = process.argv.find((arg) => arg.startsWith('--mod='))?.slice('--mod='.length) || null
 const API = 'https://api.github.com'
 const SITE = 'https://vorn-mc.github.io/wikis'
 
@@ -252,10 +254,15 @@ async function main() {
 
   const pages = await loadPages()
   const gists = await readGists()
-  const auth = DRY ? null : await createGitAuth()
+  const mods = ONLY_MOD ? MODS.filter((mod) => mod.slug === ONLY_MOD) : MODS
+  if (ONLY_MOD && mods.length === 0) {
+    console.error(`Unknown mod: ${ONLY_MOD}`)
+    process.exit(1)
+  }
+  const auth = DRY || GIST_ONLY ? null : await createGitAuth()
 
   try {
-    for (const mod of MODS) {
+    for (const mod of mods) {
       const modPages = pages.filter((p) => p.mod === mod.slug)
       const files = Object.fromEntries(
         modPages
@@ -274,6 +281,8 @@ async function main() {
         }
       }
       files['_Footer.md'] = footer(mod, gist)
+
+      if (GIST_ONLY) continue
 
       if (DRY) {
         const preview = path.join(os.tmpdir(), 'vorn-wiki-preview', mod.slug)
