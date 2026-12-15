@@ -47,6 +47,6 @@ GitHub Free only enables wikis on public repositories, and a wiki must be initia
 | StackableTools | public | https://github.com/Vorn-MC/StackableTools/wiki |
 | Invsize | public | https://github.com/Vorn-MC/Invsize/wiki |
 | Ground Rules | public | https://github.com/Vorn-MC/GroundRules/wiki |
-| Wayweaver | public | Site only until its wiki is initialised |
+| Wayweaver | public | https://github.com/Vorn-MC/Wayweaver/wiki |
 
-The three older public mod wikis are initialised. `npm run wiki:sync` keeps them up to date and mirrors each mod's pages to a multi-file gist; the gist IDs are stored in `wiki/.gists.json`. Wayweaver is public now, but its GitHub wiki has not been initialised yet, so its pages are currently published on the site only.
+All four public mod wikis are initialised. `npm run wiki:sync` keeps them up to date and mirrors each mod's pages to a multi-file gist; the gist IDs are stored in `wiki/.gists.json`.
