@@ -1,21 +1,40 @@
 ---
 title: Troubleshooting
-description: "Fix missing roads, slow scans, ignored configuration and old-world compatibility."
+description: "Fix missing roads, failed routes, slow scans, ignored configuration and version mismatches."
 order: 6
 ---
 
 ## No roads appear
 
-- The first settlement scan runs in batches. Wait for the log message that reports how many settlements were found.
+- The first settlement scan runs in batches. Wait for the log line that reports how many settlements were found.
+- Run `/wayweaver status` and `/wayweaver settlements`. If the settlement count is zero, the scan did not find a matching structure.
 - Check `initialScanRadius`. A small radius can find too few settlements.
 - Check `structuresToConnect`. The default is `#minecraft:village`; use a tag or exact structure ID that exists in your datapack.
 - Check `maxConnectionDistance`. Settlements farther apart than this are not connected.
 - If you disabled `enableDynamicDiscovery`, new structures near players are not found.
+- Run `/wayweaver generate` to queue the next planned road immediately.
+
+## A road is listed as failed
+
+Run `/wayweaver list` and check the failure reason, then inspect `/wayweaver debug <id>`.
+
+- `Path crosses a building` means structure protection rejected the route. Increase `buildingAvoidanceMargin`, move the settlements apart, or clear the network and rescan.
+- A route that cannot find a surface path may be blocked by water, a cliff or the search budget. Increase `pathfindingMaxExpansions`, adjust `maxRoadGradePercent`, or enable bridges and tunnels.
+- `Start chunk already loaded` is a safety check for planning near generated terrain. The segment can be retried later; if it persists, move away from the area and run `/wayweaver generate` again.
 
 ## Roads stop at water or mountains
 
 - Bridges need `enableBridges` and enough drop or water depth. Lower `minBridgeDrop` or `bridgeMinWaterDepth` to make bridges more likely.
+- Viaducts need `enableViaducts` and a valley that meets `minViaductDrop`, `minViaductLength` and `maxViaductRimDelta`.
 - Tunnels are off by default. Set `enableMountainTunnels` to `true` and check `minTunnelMountainHeight`, `maxTunnelHeightDiff` and `maxTunnelLength`.
+- Very steep terrain can still be rejected by `maxRoadGradePercent`. Lower the grade or allow switchbacks.
+
+## Roads are too steep or climb in staircases
+
+- Keep `enableTerrainAdaptiveRoads` on and lower `maxRoadGradePercent`.
+- Keep `enableSwitchbacks` on and adjust `switchbackGradePercent`, `switchbackStepSize` and `maxSwitchbackAmplitude`.
+- Keep `enableRoadTerraces` on and increase `minRoadTerraceLength` if elevation changes feel too frequent.
+- Increase `terrainReliefAvoidance` to prefer longer, flatter routes.
 
 ## The server is slow
 
@@ -31,11 +50,24 @@ order: 6
 - Run `/wayweaver reload` after saving, or restart the server.
 - Check `/wayweaver status` for the active configuration and scan state.
 - A malformed file falls back to defaults. Check the server log for a parsing error.
+- Existing roads are not rebuilt after a reload; only new planning and construction use the new values.
+
+## Fabric Loader rejects the mod
+
+- Use the jar for your exact Minecraft version: 26.1.2, 26.2, 26.3 or 26.4.
+- Use the Fabric API build listed in [Supported versions](/wayweaver/supported-versions/).
+- Install Fabric Language Kotlin 1.14.4 or newer.
+- Use Java 25.
+- Do not install a `roads` jar and a `wayweaver` jar at the same time.
 
 ## An old world does not load
 
 Wayweaver 2.0.0 changed the mod ID and data namespace from `roads` to `wayweaver`. Worlds created with a pre-release `roads` build need a new world or a manual data migration.
 
+## Multiplayer does not work
+
+Install Wayweaver on both the client and the server. The mod runs on the logical server and is not client-only. A client without the mod cannot join a server that requires it.
+
 ## The game crashes
 
-Remove Wayweaver, start the game, and check the log for the stack trace. Report the issue with the Wayweaver version, Minecraft version, Fabric Loader version, the full log and your configuration file.
+Remove Wayweaver, start the game, and check the log for the stack trace. Report the issue with the Wayweaver version, Minecraft version, Fabric Loader version, the full log and your configuration file. Include the jar name (`wayweaver-...` or `wayweaver-mc26.x-...`) so the version is unambiguous.

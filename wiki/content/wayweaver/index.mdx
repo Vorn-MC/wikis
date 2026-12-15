@@ -1,10 +1,10 @@
 ---
 title: Wayweaver
-description: "Scenic, terrain-following roads between villages and structures for Minecraft 26.1.2."
+description: "Scenic, terrain-following roads between villages and structures for Minecraft 26.1 through 26.4."
 order: 0
 ---
 
-**Wayweaver** plans and builds scenic roads between villages and other structures. It samples the terrain, builds a settlement graph, finds a path, then places road blocks, bridges, tunnels and roadside decorations.
+**Wayweaver** plans and builds scenic roads between villages and other structures. It samples the terrain, builds a settlement graph, finds a surface route, then places road blocks, bridges, viaducts, tunnels and roadside decorations.
 
 <Callout type="warning" title="Early development">
   Wayweaver is in early development. Back up your world before using it on a world you care about.
@@ -14,33 +14,47 @@ order: 0
 
 | Property | Value |
 | --- | --- |
-| Minecraft | 26.1.2 |
+| Minecraft | 26.1.2, 26.2, 26.3 and 26.4 |
 | Loader | Fabric |
 | Java | 25 |
 | Mod ID | `wayweaver` |
 | Data namespace | `wayweaver` |
 | Config file | `config/wayweaver/config.json` |
-| Command | `/wayweaver reload` |
+| Main command | `/wayweaver` |
 | Side | Client and server |
 | Licence | CC0-1.0 |
 
 ## What it does
 
 - **Settlement discovery** — scans random-spread structures such as villages around spawn, then keeps discovering structures near players.
-- **Biome-aware palettes** — grass paths, podzol, sand, red sand, snow, mud, moss, stone bricks, sandstone and matching wood families.
-- **Network planning** — connects nearby settlements, adds secondary links and avoids duplicate or crossing roads.
-- **Terrain-aware pathfinding** — follows the surface, avoids steep slopes, water and buildings, and keeps roads reasonably straight.
-- **Bridges and tunnels** — spans water and valleys, and optionally cuts tunnels through mountains.
-- **Road surfaces and decorations** — builds a configurable road width with weathering, lampposts, buoys, distance signs and crossroads.
-- **World protection** — keeps roads out of structure pieces, clears snow from roads and keeps trees out of the road corridor.
+- **Network planning** — connects nearby settlements, adds secondary links and branch roads, snaps junctions to existing roads, and avoids duplicate or crossing routes.
+- **Terrain-first routing** — follows the surface, rejects sheer side slopes, contours around relief, limits road grade, and uses switchbacks on steep climbs.
+- **Road surfaces** — natural and artificial styles, biome-aware palettes, terraces, cut-and-fill, retaining walls, foundations and weathering.
+- **Water and height crossings** — bridges with arches, piers, railings and lanterns; viaducts between high rims; optional mountain tunnels with portals and supports.
+- **Decorations** — lampposts, fence waypoints, water buoys, distance signs, welcome signs and crossroads with lamps and signposts.
+- **World protection** — keeps roads out of structure pieces, clears snow from the corridor, and prevents trees from growing on the road.
 - **Administration** — `/wayweaver status|settlements|list|nearest|generate|rescan|clear|reload|save|debug|deletenear`.
+
+## Quick start
+
+1. Install the jar that matches your Minecraft version. See [Installation](/wayweaver/installation/).
+2. Start the world or server once. Wayweaver writes `config/wayweaver/config.json`.
+3. Wait for the settlement scan, or run `/wayweaver rescan`.
+4. Check progress with `/wayweaver status`, `/wayweaver settlements` and `/wayweaver list`.
+5. Run `/wayweaver generate` to queue the next planned road immediately.
+
+## Documentation
+
+- [Installation](/wayweaver/installation/)
+- [Configuration](/wayweaver/configuration/)
+- [How it works](/wayweaver/how-it-works/)
+- [Commands](/wayweaver/commands/)
+- [Supported versions](/wayweaver/supported-versions/)
+- [Troubleshooting](/wayweaver/troubleshooting/)
+- [FAQ](/wayweaver/faq/)
 
 ## Compatibility note
 
-Version 2.0.0 uses the mod ID and data namespace `wayweaver`. Pre-release builds used `roads`, so worlds and datapacks created with those builds are not compatible. The configuration file is copied from `config/roads.json` to `config/wayweaver/config.json` once.
+Version 2.0.0 uses the mod ID and data namespace `wayweaver`. Pre-release builds used `roads`, so worlds and datapacks created with those builds need a new world or a manual data migration. The configuration file is copied from `config/roads.json` to `config/wayweaver/config.json` once.
 
-## Next steps
-
-- [Install Wayweaver](/wayweaver/installation/)
-- [Configure the road network](/wayweaver/configuration/)
-- [Understand how it works](/wayweaver/how-it-works/)
+The current 2.1.0 line supports Minecraft 26.1.2 through 26.4 on Fabric. Forge and NeoForge support is planned but not available yet.

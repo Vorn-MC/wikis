@@ -33,6 +33,7 @@ const LEGACY_PAGES = ['How-it-works-?.md']
 
 const WIKI_NAMES_BY_MOD = {
   groundrules: { commands: 'Commands' },
+  wayweaver: { commands: 'Commands' },
 }
 
 const wikiName = (slug, mod) =>

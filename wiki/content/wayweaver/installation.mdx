@@ -1,23 +1,36 @@
 ---
 title: Installation
-description: "Install Wayweaver on a Fabric client or server for Minecraft 26.1.2."
+description: "Install Wayweaver on a Fabric client or server for Minecraft 26.1 through 26.4."
 order: 1
 ---
 
 ## Requirements
 
-| Component | Version |
+| Component | Requirement |
 | --- | --- |
-| Minecraft | 26.1.2 |
+| Minecraft | 26.1.2, 26.2, 26.3 or 26.4 |
 | Fabric Loader | 0.20.1 or newer |
-| Fabric API | 0.155.5+26.1.2 or newer |
+| Fabric API | The build that matches your Minecraft version |
 | Fabric Language Kotlin | 1.14.4 or newer |
 | Java | 25 |
 
+Use the jar built for your exact Minecraft version. A jar for another 26.x version is rejected by Fabric Loader.
+
+## Choose the right jar
+
+| Minecraft | Fabric API | Jar |
+| --- | --- | --- |
+| 26.1.2 | `0.155.5+26.1.2` | `wayweaver-2.1.0-beta.1.jar` |
+| 26.2 | `0.161.2+26.2` | `wayweaver-mc26.2-2.1.0-beta.1.jar` |
+| 26.3 | `0.169.4+26.3` | `wayweaver-mc26.3-2.1.0-beta.1.jar` |
+| 26.4 | `0.169.4+26.4` | `wayweaver-mc26.4-2.1.0-beta.1.jar` |
+
+The default build targets 26.1.2. The other jars carry a `-mc26.x` suffix so they are easy to tell apart.
+
 ## Single-player
 
-1. Install Fabric Loader 0.20.1 or newer for Minecraft 26.1.2.
-2. Put Fabric API, Fabric Language Kotlin and the Wayweaver jar in the `mods` folder.
+1. Install Fabric Loader 0.20.1 or newer for your Minecraft version.
+2. Put Fabric API, Fabric Language Kotlin and the matching Wayweaver jar in the `mods` folder.
 3. Start the game.
 
 Wayweaver runs on the integrated server. The client needs the mod so the integrated server loads it.
@@ -25,7 +38,7 @@ Wayweaver runs on the integrated server. The client needs the mod so the integra
 ## Dedicated server
 
 1. Install Fabric Loader 0.20.1 or newer on the server.
-2. Put Fabric API, Fabric Language Kotlin and the Wayweaver jar in the server `mods` folder.
+2. Put Fabric API, Fabric Language Kotlin and the matching Wayweaver jar in the server `mods` folder.
 3. Start the server.
 
 For multiplayer, install Wayweaver on both the client and the server. The mod is not client-only.
@@ -34,8 +47,12 @@ For multiplayer, install Wayweaver on both the client and the server. The mod is
 
 - The log contains a `Wayweaver` logger line when the server starts.
 - `config/wayweaver/config.json` is created on first launch.
-- `/wayweaver reload` is available to operators.
+- `/wayweaver status` is available to operators and permission level 2 users.
 
 ## Updating from a `roads` build
 
 Wayweaver 2.0.0 changed the mod ID and data namespace from `roads` to `wayweaver`. Remove the old jar, install the new jar, and start a new world or migrate the old `roads` data manually. Existing `roads` worlds are not loaded by the new namespace.
+
+## Updating a 2.0.0 install
+
+2.1.0 keeps the `wayweaver` namespace and the configuration path. Replace the jar, keep your existing `config/wayweaver/config.json`, and run `/wayweaver reload` after the server starts. Back up the world first; roads already built in the world are not removed or rebuilt.
